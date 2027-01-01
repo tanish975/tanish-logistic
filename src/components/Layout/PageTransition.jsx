@@ -1,22 +1,34 @@
-import { AnimatePresence, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useRouter } from 'next/router';
 import { PageLoader } from '../Animations';
+import { useMotionPreference } from '../../lib/MotionPreferenceContext';
 
 /**
- * Reuse the existing animated brand loader as the route cover instead of
- * stacking a second page-motion effect on top of it. Page content stays in the
- * server-rendered HTML, and reduced-motion users skip the cover entirely.
+ * Keep the first route visible in server-rendered HTML, then animate subsequent
+ * route changes. The logo loader remains a separate, accessible route cover.
  */
 export function PageTransition({ children, isLoading = false }) {
-  const shouldReduceMotion = useReducedMotion();
+  const router = useRouter();
+  const { motionEnabled } = useMotionPreference();
+  const routeKey = router.pathname || '/';
 
   return (
     <>
       <AnimatePresence initial={false}>
-        {isLoading && !shouldReduceMotion && (
-          <PageLoader key="page-logo-cover" />
-        )}
+        {isLoading && motionEnabled && <PageLoader key="page-logo-cover" />}
       </AnimatePresence>
-      <div className="min-h-screen">{children}</div>
+      <AnimatePresence initial={false} mode="wait">
+        <motion.div
+          key={routeKey}
+          initial={motionEnabled ? { opacity: 0, y: 14 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          exit={motionEnabled ? { opacity: 0, y: -10 } : { opacity: 1, y: 0 }}
+          transition={{ duration: motionEnabled ? 0.34 : 0, ease: 'easeOut' }}
+          className="min-h-screen"
+        >
+          {children}
+        </motion.div>
+      </AnimatePresence>
     </>
   );
 }

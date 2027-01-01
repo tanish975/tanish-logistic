@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useMotionPreference } from '../../lib/MotionPreferenceContext';
 
 export function BentoGrid({
   items,
@@ -8,7 +9,8 @@ export function BentoGrid({
   cols = 3,
   ...props
 }) {
-  const shouldReduceMotion = useReducedMotion();
+  const { motionEnabled } = useMotionPreference();
+  const shouldReduceMotion = !motionEnabled;
 
   return (
     <div className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-${cols} ${className}`} {...props}>
@@ -17,9 +19,9 @@ export function BentoGrid({
         return (
           <motion.div
             key={item.id || index}
-            initial={{ opacity: 0, y: 30 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : index * 0.08 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: shouldReduceMotion ? 0 : index * 0.08 }}
             className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-6 hover:shadow-xl hover:border-sky-400/50 transition-all duration-300"
             style={{ gridColumn: item.colSpan ? `span ${item.colSpan}` : undefined }}
           >

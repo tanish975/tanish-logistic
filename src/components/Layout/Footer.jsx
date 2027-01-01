@@ -89,7 +89,7 @@ function FleetGalleryPreviewLink({ href, label }) {
       <div
         id="footer-fleet-preview"
         aria-hidden={!isPreviewOpen}
-        className={`absolute bottom-full left-0 z-30 mb-3 w-56 overflow-hidden rounded-xl border border-slate-700 bg-slate-900 p-2 shadow-xl transition-[opacity,transform,visibility] duration-200 motion-reduce:transition-none ${
+        className={`absolute bottom-full left-0 z-30 mb-3 w-56 overflow-hidden rounded-xl border border-slate-700 bg-slate-900 p-2 shadow-xl transition-[opacity,transform,visibility] duration-200 ${
           isPreviewOpen
             ? 'pointer-events-auto visible translate-y-0 opacity-100'
             : 'pointer-events-none invisible translate-y-2 opacity-0'
@@ -116,7 +116,7 @@ export const Footer = () => {
   const settings = useSettings();
 
   const siteName = settings.siteName || 'Tanish Logistic';
-  const logoUrl = settings.logoUrl || '/logo.svg';
+  const logoUrl = settings.logoUrl || '/logo-animated.svg';
   const copyright = settings.copyright || `© ${new Date().getFullYear()} ${siteName}. All rights reserved.`;
 
   return (

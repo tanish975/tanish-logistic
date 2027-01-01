@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Phone, ShieldCheck, CheckCircle2 } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useMotionPreference } from '../../lib/MotionPreferenceContext';
 import { Button } from '../ui/button';
 
 const ActionLink = ({ href, children, ...props }) => {
@@ -34,7 +35,8 @@ export const PublicPageHero = ({
   secondaryLabel = 'View Services',
   children,
 }) => {
-  const shouldReduceMotion = useReducedMotion();
+  const { motionEnabled } = useMotionPreference();
+  const shouldReduceMotion = !motionEnabled;
   return (
     <section className="relative isolate overflow-hidden bg-slate-950 text-white">
       {/* Background Architectural Grid Pattern */}

@@ -7,11 +7,12 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { User, CheckCircle2, ArrowRight, MapPin, Box, Loader2, Phone, ShieldCheck, Truck, Clock, ArrowLeft } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Toaster, toast } from 'sonner';
 import { SiteMetadata } from '@/components/Layout/Metadata';
 import { PublicPageHero } from '@/components/Layout/PublicPage';
 import { MovingTruckLoader } from '@/components/Animations/MovingTruckLoader';
+import { useMotionPreference } from '@/lib/MotionPreferenceContext';
 
 const steps = [
   { number: 1, title: 'Cargo Profile', icon: Box, sub: 'Weight & dimensions' },
@@ -21,7 +22,8 @@ const steps = [
 ];
 
 const Book = () => {
-  const shouldReduceMotion = useReducedMotion();
+  const { motionEnabled } = useMotionPreference();
+  const shouldReduceMotion = !motionEnabled;
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);

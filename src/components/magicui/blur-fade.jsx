@@ -1,7 +1,8 @@
 'use client';
 
 import { useRef } from 'react';
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
+import { useMotionPreference } from '@/lib/MotionPreferenceContext';
 
 /**
  * BlurFade — scroll-triggered blur + fade entrance.
@@ -23,7 +24,8 @@ export function BlurFade({
 }) {
   const ref = useRef(null);
   const inViewResult = useInView(ref, { once: true, margin: inViewMargin });
-  const shouldReduceMotion = useReducedMotion();
+  const { motionEnabled } = useMotionPreference();
+  const shouldReduceMotion = !motionEnabled;
   const isInView = !inView || inViewResult || shouldReduceMotion;
 
   const axis = direction === 'left' || direction === 'right' ? 'x' : 'y';

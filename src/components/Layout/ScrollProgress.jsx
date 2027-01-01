@@ -1,11 +1,12 @@
 'use client';
 
 import { motion, useScroll } from 'framer-motion';
-import { useReducedMotion } from 'framer-motion';
+import { useMotionPreference } from '../../lib/MotionPreferenceContext';
 import { useState, useEffect } from 'react';
 
 export function ScrollProgress() {
-  const shouldReduceMotion = useReducedMotion();
+  const { motionEnabled } = useMotionPreference();
+  const shouldReduceMotion = !motionEnabled;
   const { scrollYProgress } = useScroll();
 
   if (shouldReduceMotion) return null;
@@ -33,7 +34,8 @@ export function ScrollProgress() {
 }
 
 export function ScrollToTop() {
-  const shouldReduceMotion = useReducedMotion();
+  const { motionEnabled } = useMotionPreference();
+  const shouldReduceMotion = !motionEnabled;
   const { scrollY } = useScroll();
   const [isVisible, setIsVisible] = useState(false);
 
@@ -55,10 +57,14 @@ export function ScrollToTop() {
       onClick={scrollToTop}
       className="fixed bottom-6 right-6 z-50 rounded-full bg-sky-700 p-3 text-white shadow-lg hover:bg-sky-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-300/50"
       aria-label="Scroll to top"
-      whileHover={{ scale: 1.1, transition: { duration: 0.2 } }}
-      whileTap={{ scale: 0.95 }}
-      animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 20 }}
-      transition={{ duration: 0.3, ease: 'easeOut' }}
+      whileHover={shouldReduceMotion ? undefined : { scale: 1.1, transition: { duration: 0.2 } }}
+      whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+      animate={
+        shouldReduceMotion
+          ? { opacity: isVisible ? 1 : 0 }
+          : { opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 20 }
+      }
+      transition={{ duration: shouldReduceMotion ? 0 : 0.3, ease: 'easeOut' }}
       initial={false}
       style={{ display: isVisible ? 'flex' : 'none' }}
     >

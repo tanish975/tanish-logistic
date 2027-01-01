@@ -16,7 +16,7 @@ export function WhatsAppFloat() {
       {/* soft gold pulse — same motion language as the emblem */}
       <span
         aria-hidden="true"
-        className="absolute inset-0 rounded-full bg-[#e8c877]/15 animate-pulse motion-reduce:animate-none"
+        className="absolute inset-0 rounded-full bg-[#e8c877]/15 animate-pulse"
       />
       <svg
         viewBox="0 0 24 24"

@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useMotionPreference } from '@/lib/MotionPreferenceContext';
 import { cn } from '@/lib/utils';
 
 /**
@@ -21,7 +22,8 @@ export function BorderBeam({
   borderWidth = 1,
   ...props
 }) {
-  const shouldReduceMotion = useReducedMotion();
+  const { motionEnabled } = useMotionPreference();
+  const shouldReduceMotion = !motionEnabled;
 
   // Purely decorative infinite animation — skip entirely for reduced motion.
   if (shouldReduceMotion) return null;
