@@ -1,8 +1,10 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import BrandLogo from '../Layout/BrandLogo';
+import { useMotionPreference } from '../../lib/MotionPreferenceContext';
 
 export function LogoLoader({ fullScreen = true, className = '' }) {
-  const shouldReduceMotion = useReducedMotion();
+  const { motionEnabled } = useMotionPreference();
+  const shouldReduceMotion = !motionEnabled;
 
   const content = (
     <div className={`flex flex-col items-center justify-center p-6 select-none ${className}`}>

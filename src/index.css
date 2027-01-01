@@ -122,7 +122,6 @@ body {
 
 img, video {
     max-width: 100%;
-    height: auto;
 }
 
 code {
@@ -199,10 +198,22 @@ code {
     }
 }
 
+/* The system preference is honored unless the visitor explicitly enables motion. */
+:root[data-motion="off"],
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    :root:not([data-motion="on"]),
+    :root:not([data-motion="on"]) *,
+    :root:not([data-motion="on"]) *::before,
+    :root:not([data-motion="on"]) *::after {
         animation-duration: 0.001ms !important;
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;

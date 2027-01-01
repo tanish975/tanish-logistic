@@ -1,8 +1,9 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import Image from 'next/image';
 import { X, ChevronLeft, ChevronRight, ZoomIn, Check } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { SiteMetadata } from '@/components/Layout/Metadata';
+import { useMotionPreference } from '@/lib/MotionPreferenceContext';
 import { PublicPageHero, FinalCta } from '@/components/Layout/PublicPage';
 
 const galleryImages = [
@@ -98,7 +99,8 @@ const categories = [
 ];
 
 const Gallery = () => {
-  const shouldReduceMotion = useReducedMotion();
+  const { motionEnabled } = useMotionPreference();
+  const shouldReduceMotion = !motionEnabled;
   const [activeCategory, setActiveCategory] = useState("All Fleet Assets");
   const [selectedImage, setSelectedImage] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(null);

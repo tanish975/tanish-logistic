@@ -184,7 +184,7 @@ export default function DashboardView({
         {statDetails.map(({ key, label, detail, icon: Icon, iconClass }) => (
           <div
             key={key}
-            className="admin-glass-panel min-w-0 rounded-2xl border p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none sm:p-5"
+            className="admin-glass-panel min-w-0 rounded-2xl border p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg sm:p-5"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">

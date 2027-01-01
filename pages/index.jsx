@@ -22,7 +22,7 @@ import {
   Warehouse,
 } from 'lucide-react';
 import CountUp from 'react-countup';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { BentoGrid } from '@/components/Animations/BentoGrid';
 import { BlurFade } from '@/components/magicui/blur-fade';
 import { Marquee } from '@/components/magicui/marquee';
@@ -30,6 +30,7 @@ import { BorderBeam } from '@/components/magicui/border-beam';
 import { DotPattern } from '@/components/magicui/dot-pattern';
 import { mockFaqs } from '../src/faq';
 import { useSettings } from '@/lib/SettingsContext';
+import { useMotionPreference } from '@/lib/MotionPreferenceContext';
 
 const heroContent = [
   {
@@ -177,26 +178,30 @@ const comparisonPoints = [
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
+const containerVariants = (reduceMotion) => ({
+  hidden: { opacity: reduceMotion ? 1 : 0 },
   visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.08, delayChildren: 0.08 },
+    transition: {
+      staggerChildren: reduceMotion ? 0 : 0.08,
+      delayChildren: reduceMotion ? 0 : 0.08,
+    },
   },
-};
+});
 
-const itemVariants = {
-  hidden: { y: 16, opacity: 0 },
+const itemVariants = (reduceMotion) => ({
+  hidden: { y: reduceMotion ? 0 : 16, opacity: reduceMotion ? 1 : 0 },
   visible: {
     y: 0,
     opacity: 1,
-    transition: { duration: 0.45, ease: 'easeOut' },
+    transition: { duration: reduceMotion ? 0 : 0.45, ease: 'easeOut' },
   },
-};
+});
 
 const Home = () => {
   const settings = useSettings();
-  const shouldReduceMotion = useReducedMotion();
+  const { motionEnabled, setMotionEnabled } = useMotionPreference();
+  const shouldReduceMotion = !motionEnabled;
   const slogan = settings.slogan || 'Driven by Trust, Powered by Roads';
   const primaryColor = settings.primaryColor || '#0369A1';
   const [currentHeroIndex, setCurrentHeroIndex] = React.useState(0);
@@ -213,6 +218,7 @@ const Home = () => {
 
   const toggleVideoRotation = () => {
     if (isPaused) {
+      if (shouldReduceMotion) setMotionEnabled(true);
       setIsManuallyPaused(false);
       setIsResumeOverride(isHeroHovered || isHeroFocused);
       return;
@@ -340,12 +346,13 @@ const Home = () => {
         <div className="relative z-20 mx-auto flex min-h-screen max-w-7xl items-center px-4 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-24 lg:px-8">
           {/* Hero Content */}
           <motion.div
-            variants={containerVariants}
-            initial="hidden"
+            variants={containerVariants(shouldReduceMotion)}
+            initial={shouldReduceMotion ? false : 'hidden'}
             animate="visible"
             className="max-w-3xl drop-shadow-[0_2px_14px_rgba(2,6,23,0.85)]"
           >
-<motion.div
+            <motion.div
+              variants={itemVariants(shouldReduceMotion)}
               className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-sky-200 backdrop-blur-md"
             >
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -354,18 +361,21 @@ const Home = () => {
 
 
             <motion.h1
+              variants={itemVariants(shouldReduceMotion)}
               className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[3.75rem] lg:leading-[1.12]"
             >
               {heroContent[currentHeroIndex].title}
             </motion.h1>
 
             <motion.p
+              variants={itemVariants(shouldReduceMotion)}
               className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg"
             >
               Scheduled Full Truckload (FTL), dedicated corporate fleet, and industrial freight transit connecting India&apos;s primary commercial corridors with route discipline and guaranteed SLAs.
             </motion.p>
 
             <motion.div
+              variants={itemVariants(shouldReduceMotion)}
               className="mt-8 flex flex-wrap items-center gap-4"
             >
               <Button
@@ -394,7 +404,7 @@ const Home = () => {
 
             {/* Quick Hero Badges */}
             <motion.div
-              variants={itemVariants}
+              variants={itemVariants(shouldReduceMotion)}
               className="mt-10 pt-6 border-t border-white/10 grid grid-cols-3 gap-4 text-xs"
             >
               <div>
@@ -412,17 +422,27 @@ const Home = () => {
             </motion.div>
           </motion.div>
 
-          {/* The static poster has no rotation to control for reduced-motion users. */}
-          {!shouldReduceMotion && (
-            <button
-              type="button"
-              onClick={toggleVideoRotation}
-              className="absolute bottom-8 right-6 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-slate-900/60 text-white backdrop-blur transition hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:right-8"
-              aria-label={isPaused ? 'Resume video rotation' : 'Pause video rotation'}
-            >
-              {isPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-            </button>
-          )}
+          {/* Offer an explicit opt-in when the system has motion reduced. */}
+          <button
+            type="button"
+            onClick={toggleVideoRotation}
+            className="absolute bottom-8 right-6 z-30 inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/20 bg-slate-900/70 px-3 text-white shadow-lg backdrop-blur-md transition hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:right-8"
+            aria-label={
+              isPaused
+                ? shouldReduceMotion
+                  ? 'Enable hero video and motion effects'
+                  : 'Resume video rotation'
+                : 'Pause video rotation'
+            }
+            title={
+              isPaused && shouldReduceMotion
+                ? 'Enable hero video and motion effects'
+                : undefined
+            }
+          >
+            {isPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
+            {shouldReduceMotion && <span className="text-xs font-semibold">Enable motion</span>}
+          </button>
         </div>
       </section>
 

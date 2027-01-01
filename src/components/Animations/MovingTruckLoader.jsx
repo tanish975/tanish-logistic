@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useMotionPreference } from '../../lib/MotionPreferenceContext';
 
 export function MovingTruckLoader({
   text = 'Moving Your Freight Across India...',
@@ -7,7 +8,8 @@ export function MovingTruckLoader({
   fullScreen = true,
   ariaLabel,
 }) {
-  const shouldReduceMotion = useReducedMotion();
+  const { motionEnabled } = useMotionPreference();
+  const shouldReduceMotion = !motionEnabled;
 
   const containerSizes = {
     sm: 'scale-75',

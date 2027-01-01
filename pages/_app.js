@@ -4,6 +4,7 @@ import { Header } from '../src/components/Layout/Header';
 import { Footer } from '../src/components/Layout/Footer';
 import { useRouter } from 'next/router';
 import { SettingsProvider, useSettings } from '../src/lib/SettingsContext';
+import { MotionPreferenceProvider } from '../src/lib/MotionPreferenceContext';
 import { PageTransition } from '../src/components/Layout/PageTransition';
 import { ScrollProgress, ScrollToTop } from '../src/components/Layout/ScrollProgress';
 import { WhatsAppFloat } from '../src/components/Layout/WhatsAppFloat';
@@ -27,25 +28,27 @@ function MyApp({ Component, pageProps }) {
   }, [router]);
 
   return (
-    <SettingsProvider>
-      <ThemeColors />
-      <div className="App">
-        {!isAdminPage && <><ScrollProgress /><ScrollToTop /><WhatsAppFloat /></>}
-        <div className="min-h-screen flex flex-col">
-          {!isAdminPage && <Header />}
-          {isAdminPage ? (
-            <Component {...pageProps} />
-          ) : (
-            <PageTransition isLoading={isLoading}>
-              <main className="flex-1" aria-busy={isLoading || undefined}>
-                <Component {...pageProps} />
-              </main>
-            </PageTransition>
-          )}
-          {!isAdminPage && <Footer />}
+    <MotionPreferenceProvider>
+      <SettingsProvider>
+        <ThemeColors />
+        <div className="App">
+          {!isAdminPage && <><ScrollProgress /><ScrollToTop /><WhatsAppFloat /></>}
+          <div className="min-h-screen flex flex-col">
+            {!isAdminPage && <Header />}
+            {isAdminPage ? (
+              <Component {...pageProps} />
+            ) : (
+              <PageTransition isLoading={isLoading}>
+                <main className="flex-1" aria-busy={isLoading || undefined}>
+                  <Component {...pageProps} />
+                </main>
+              </PageTransition>
+            )}
+            {!isAdminPage && <Footer />}
+          </div>
         </div>
-      </div>
-    </SettingsProvider>
+      </SettingsProvider>
+    </MotionPreferenceProvider>
   );
 }
 

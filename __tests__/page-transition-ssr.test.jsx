@@ -2,6 +2,10 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { PageTransition } from '../src/components/Layout/PageTransition';
 
+jest.mock('next/router', () => ({
+  useRouter: () => ({ pathname: '/' }),
+}));
+
 describe('PageTransition (SSR)', () => {
   it('renders page content on the initial server response without a hidden entrance state', () => {
     const html = renderToString(
