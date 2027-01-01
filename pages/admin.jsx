@@ -3,7 +3,7 @@
 import Head from 'next/head';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
-import { Menu, ShieldAlert } from 'lucide-react';
+import { Menu, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { Toaster, toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import {
@@ -27,8 +27,8 @@ import SettingsPage from './settings';
 
 function AccessDenied({ onLogout }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f3f6f8] px-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+    <div className="admin-workspace-bg flex min-h-screen items-center justify-center px-4">
+      <div className="admin-glass-panel w-full max-w-md rounded-2xl border p-8 text-center">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-rose-50 text-rose-700">
           <ShieldAlert className="h-6 w-6" aria-hidden="true" />
         </div>
@@ -340,7 +340,7 @@ export default function AdminPage() {
         {head}
         <main
           role="status"
-          className="flex min-h-screen items-center justify-center bg-[#f3f6f8] text-sm font-medium text-slate-600"
+          className="admin-workspace-bg flex min-h-screen items-center justify-center text-sm font-medium text-slate-600"
         >
           Loading admin workspace…
         </main>
@@ -449,7 +449,7 @@ export default function AdminPage() {
               <button
                 type="button"
                 onClick={loadReviews}
-                className="font-semibold text-sky-700 underline underline-offset-2"
+                className="inline-flex min-h-9 items-center rounded-full px-2 font-semibold text-sky-700 underline underline-offset-2"
               >
                 Try again
               </button>
@@ -467,30 +467,30 @@ export default function AdminPage() {
     <>
       {head}
       <Toaster richColors />
-      <div className="min-h-screen bg-[#f3f6f8] font-sans text-slate-950">
+      <div className="admin-workspace-bg min-h-screen font-sans text-slate-950">
         <a
           href="#admin-main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-sky-800 focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-sky-600"
         >
           Skip to content
         </a>
-        <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 lg:block">
+        <aside className="admin-glass-panel-dark fixed inset-y-0 left-0 z-30 hidden w-64 border-r lg:block">
           <AdminSidebar {...sidebarProps} />
         </aside>
         <div className="min-w-0 lg:pl-64">
-          <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/95 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
+          <header className="sticky top-0 z-20 flex min-h-[72px] items-center gap-3 border-b border-white/75 bg-white/75 px-4 shadow-[0_8px_28px_rgba(15,23,42,0.045)] backdrop-blur-2xl sm:px-6 lg:px-8">
             <Dialog open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
               <DialogTrigger asChild>
                 <button
                   type="button"
                   aria-label="Open navigation"
                   aria-expanded={isSidebarOpen}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 lg:hidden"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white/80 text-slate-700 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 lg:hidden"
                 >
                   <Menu className="h-5 w-5" aria-hidden="true" />
                 </button>
               </DialogTrigger>
-              <DialogContent className="left-0 top-0 flex h-[100dvh] w-[min(20rem,88vw)] max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none border-0 bg-[#102536] p-0 text-white [&>button]:text-slate-300 [&>button]:hover:text-white">
+              <DialogContent className="admin-glass-panel-dark left-0 top-0 flex h-[100dvh] w-[min(20rem,88vw)] max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-none border-0 p-0 text-white [&>button]:text-slate-300 [&>button]:hover:text-white">
                 <DialogTitle className="sr-only">Admin navigation</DialogTitle>
                 <DialogDescription className="sr-only">
                   Choose an admin section or sign out.
@@ -498,28 +498,36 @@ export default function AdminPage() {
                 <AdminSidebar {...sidebarProps} />
               </DialogContent>
             </Dialog>
-            <div className="flex min-w-0 items-center gap-2 text-sm">
-              <span className="hidden font-medium text-slate-500 sm:inline">
-                Operations
-              </span>
-              <span
-                className="hidden text-slate-300 sm:inline"
-                aria-hidden="true"
-              >
-                /
-              </span>
-              <h1 className="truncate font-bold text-slate-800">
-                {section.label}
-              </h1>
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="hidden h-9 w-px bg-slate-200 sm:block" aria-hidden="true" />
+              <div className="min-w-0">
+                <p className="hidden text-[10px] font-bold uppercase tracking-[0.18em] text-sky-700 sm:block">
+                  Operations workspace
+                </p>
+                <h1 className="truncate text-sm font-bold text-slate-900 sm:mt-0.5 sm:text-base">
+                  {section.label}
+                </h1>
+              </div>
             </div>
-            <div className="ml-auto flex shrink-0 items-center gap-3">
-              <span className="hidden text-xs font-semibold text-slate-500 sm:inline">
-                Admin workspace
+            <div className="ml-auto flex shrink-0 items-center gap-3 sm:gap-4">
+              <span className="hidden items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3 py-1.5 text-xs font-semibold text-emerald-800 sm:inline-flex">
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                Protected workspace
               </span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-sky-100 bg-sky-50 text-sm font-bold text-sky-800">
-                <span className="sr-only">Signed in as {name}</span>
-                <span aria-hidden="true">{name.charAt(0).toUpperCase()}</span>
-              </span>
+              <div className="flex items-center gap-2.5 border-l border-slate-200 pl-3 sm:pl-4">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white bg-gradient-to-br from-sky-100 to-blue-100 text-sm font-bold text-sky-900 shadow-sm ring-1 ring-sky-200/70">
+                  <span className="sr-only">Signed in as {name}</span>
+                  <span aria-hidden="true">{name.charAt(0).toUpperCase()}</span>
+                </span>
+                <span className="hidden min-w-0 lg:block">
+                  <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                    Signed in as
+                  </span>
+                  <span className="block max-w-36 truncate text-xs font-bold text-slate-800">
+                    {name}
+                  </span>
+                </span>
+              </div>
             </div>
           </header>
           <main

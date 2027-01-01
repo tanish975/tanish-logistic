@@ -19,6 +19,35 @@ const mainNavLinks = [
 
 const darkHeroRoutes = ['/', '/services', '/whyus', '/Gallery', '/about', '/contact', '/book'];
 
+const normalizePathname = (pathname) => {
+  const normalized = String(pathname || '/')
+    .replace(/\/+$/, '')
+    .toLowerCase();
+  return normalized || '/';
+};
+
+const isCurrentRoute = (pathname, href) => {
+  const current = normalizePathname(pathname);
+  const target = normalizePathname(href);
+  return target === '/' ? current === '/' : current === target || current.startsWith(`${target}/`);
+};
+
+function ActiveFrostedCapsule({ layoutId, shouldReduceMotion }) {
+  return (
+    <motion.span
+      layoutId={layoutId}
+      initial={false}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-0 rounded-full border border-white/30 bg-white/15 shadow-[0_6px_20px_rgba(255,255,255,0.08)] backdrop-blur-md"
+      transition={{
+        layout: shouldReduceMotion
+          ? { duration: 0 }
+          : { type: 'spring', stiffness: 480, damping: 38, mass: 0.75 },
+      }}
+    />
+  );
+}
+
 export const Header = () => {
   const shouldReduceMotion = useReducedMotion();
   const router = useRouter();
@@ -57,12 +86,13 @@ export const Header = () => {
 
   const siteName = settings.siteName ?? 'Tanish Logistic';
   const logoUrl = settings.logoUrl ?? '/logo-animated.svg';
+  const isBookPage = isCurrentRoute(router.pathname, '/book');
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 pointer-events-none transition-all duration-300 pt-3 sm:pt-4 px-3 sm:px-6 lg:px-8">
+    <header className="fixed top-0 inset-x-0 z-50 pointer-events-none transition-all duration-300 motion-reduce:transition-none pt-3 sm:pt-4 px-3 sm:px-6 lg:px-8">
       {/* Floating Glassmorphic Capsule */}
       <div
-        className={`pointer-events-auto mx-auto max-w-7xl rounded-full border transition-all duration-300 ${
+        className={`pointer-events-auto mx-auto max-w-7xl rounded-full border transition-all duration-300 motion-reduce:transition-none ${
           showElevatedNavbar
             ? 'bg-slate-950/90 backdrop-blur-2xl border-white/20 shadow-2xl shadow-black/40 py-2 sm:py-2.5 px-5 sm:px-8'
             : 'bg-slate-950/[0.05] backdrop-blur-md border-white/15 shadow-md shadow-black/10 py-2.5 sm:py-3.5 px-5 sm:px-8'
@@ -92,18 +122,25 @@ export const Header = () => {
           {/* Desktop Nav Items */}
           <nav className="hidden md:flex items-center gap-1 lg:gap-1.5" aria-label="Primary navigation">
             {mainNavLinks.map((link) => {
-              const isActive = router.pathname === link.href;
+              const isActive = isCurrentRoute(router.pathname, link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative rounded-full px-4 py-1.5 text-sm font-semibold transition-all duration-200 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative isolate inline-flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-semibold transition-colors duration-200 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] ${
                     isActive
-                      ? 'bg-white/20 text-white font-bold border border-white/30 shadow-sm backdrop-blur-sm'
-                      : 'text-slate-100 hover:text-white hover:bg-white/15'
+                      ? 'text-white font-bold'
+                      : 'text-slate-100 hover:text-white hover:bg-white/10'
                   }`}
                 >
-                  {link.label}
+                  {isActive && (
+                    <ActiveFrostedCapsule
+                      layoutId="desktop-primary-nav-active"
+                      shouldReduceMotion={shouldReduceMotion}
+                    />
+                  )}
+                  <span className="relative z-10">{link.label}</span>
                 </Link>
               );
             })}
@@ -123,10 +160,22 @@ export const Header = () => {
               asChild
               variant="outline"
               size="sm"
-              className="h-10 rounded-full border-white/25 bg-white/10 text-white font-semibold hover:bg-white/20 hover:text-white backdrop-blur-sm transition-all duration-200 active:scale-[0.98] drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]"
+              className={`relative isolate h-11 rounded-full border text-white font-semibold hover:bg-white/20 hover:text-white backdrop-blur-sm transition-all duration-200 active:scale-[0.98] drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] ${
+                isBookPage ? 'border-white/40 bg-white/15 shadow-md' : 'border-white/25 bg-white/10'
+              }`}
             >
-              <Link href="/book" className="whitespace-nowrap">
-                Book Transport
+              <Link
+                href="/book"
+                aria-current={isBookPage ? 'page' : undefined}
+                className="relative isolate inline-flex h-full items-center whitespace-nowrap"
+              >
+                {isBookPage && (
+                  <ActiveFrostedCapsule
+                    layoutId="desktop-primary-nav-active"
+                    shouldReduceMotion={shouldReduceMotion}
+                  />
+                )}
+                <span className="relative z-10">Book Transport</span>
               </Link>
             </Button>
             <Button
@@ -146,13 +195,19 @@ export const Header = () => {
             <Button
               asChild
               size="sm"
-              className="h-9 px-3.5 rounded-full text-xs font-bold text-white bg-sky-600 hover:bg-sky-500 shadow-md"
+              className={`h-11 min-w-11 px-3.5 rounded-full text-xs font-bold text-white transition-colors ${
+                isBookPage
+                  ? 'border border-white/40 bg-white/20 shadow-md backdrop-blur-md'
+                  : 'bg-sky-600 shadow-md hover:bg-sky-500'
+              }`}
             >
-              <Link href="/book">Book</Link>
+              <Link href="/book" aria-current={isBookPage ? 'page' : undefined}>
+                Book
+              </Link>
             </Button>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isOpen}
             >
@@ -174,18 +229,25 @@ export const Header = () => {
         >
           <div className="space-y-1">
             {mainNavLinks.map((link) => {
-              const isActive = router.pathname === link.href;
+              const isActive = isCurrentRoute(router.pathname, link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className={`flex items-center justify-between rounded-full px-4 py-2.5 text-base font-semibold transition ${
-                    isActive ? 'bg-sky-500/20 text-sky-300 font-bold border border-sky-400/20' : 'text-slate-200 hover:bg-white/10'
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative isolate flex min-h-11 items-center justify-between rounded-full px-4 py-2.5 text-base font-semibold transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                    isActive ? 'text-white font-bold' : 'text-slate-200 hover:bg-white/10 hover:text-white'
                   }`}
                 >
-                  <span>{link.label}</span>
-                  <ArrowRight className="h-4 w-4 text-slate-400" />
+                  {isActive && (
+                    <ActiveFrostedCapsule
+                      layoutId="mobile-primary-nav-active"
+                      shouldReduceMotion={shouldReduceMotion}
+                    />
+                  )}
+                  <span className="relative z-10">{link.label}</span>
+                  <ArrowRight className="relative z-10 h-4 w-4 text-slate-400" aria-hidden="true" />
                 </Link>
               );
             })}

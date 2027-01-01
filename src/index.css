@@ -2,6 +2,115 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Shared liquid-glass finish for site buttons and Button-based CTA links. */
+button:not([data-liquid-glass="off"]),
+.liquid-glass-button {
+    --tw-bg-opacity: 0.86;
+    isolation: isolate;
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    backdrop-filter: blur(16px) saturate(145%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.08),
+        0 6px 18px rgba(15, 23, 42, 0.12);
+    transition-property: background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+button:not([data-liquid-glass="off"]):not([class~="absolute"]):not([class~="fixed"]):not([class~="sticky"]),
+.liquid-glass-button:not([class~="absolute"]):not([class~="fixed"]):not([class~="sticky"]) {
+    position: relative;
+}
+
+button:not([data-liquid-glass="off"])::before,
+.liquid-glass-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    border-radius: inherit;
+    background: linear-gradient(
+        140deg,
+        rgba(255, 255, 255, 0.32) 0%,
+        rgba(255, 255, 255, 0.11) 22%,
+        rgba(255, 255, 255, 0.03) 50%,
+        rgba(255, 255, 255, 0) 75%,
+        rgba(255, 255, 255, 0.1) 100%
+    );
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.46),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.07);
+    opacity: 0.72;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+}
+
+button:not([data-liquid-glass="off"]):hover:not(:disabled),
+.liquid-glass-button:hover:not(:disabled) {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.08),
+        0 10px 26px rgba(15, 23, 42, 0.18);
+}
+
+button:not([data-liquid-glass="off"]):hover:not(:disabled)::before,
+.liquid-glass-button:hover:not(:disabled)::before,
+button:not([data-liquid-glass="off"]):focus-visible::before,
+.liquid-glass-button:focus-visible::before {
+    opacity: 0.96;
+}
+
+button:not([data-liquid-glass="off"]):focus-visible,
+.liquid-glass-button:focus-visible {
+    outline: 2px solid var(--tw-ring-color, hsl(var(--ring)));
+    outline-offset: 2px;
+}
+
+button:not([data-liquid-glass="off"]):disabled::before,
+.liquid-glass-button:disabled::before {
+    opacity: 0.28;
+}
+
+/* Admin workspace surfaces: restrained glass over a quiet, branded canvas. */
+.admin-workspace-bg {
+    background-color: #f3f7fa;
+    background-image:
+        radial-gradient(ellipse at 5% 0%, rgba(14, 165, 233, 0.12), transparent 34rem),
+        radial-gradient(ellipse at 100% 4%, rgba(99, 102, 241, 0.07), transparent 30rem),
+        linear-gradient(180deg, #f7fafc 0%, #f1f5f9 100%);
+}
+
+.admin-glass-panel {
+    border-color: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    backdrop-filter: blur(18px) saturate(145%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 14px 36px rgba(15, 23, 42, 0.055);
+}
+
+.admin-glass-panel-dark {
+    border-color: rgba(255, 255, 255, 0.1);
+    background: linear-gradient(165deg, rgba(16, 37, 54, 0.98), rgba(11, 31, 47, 0.98));
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
+    box-shadow: 12px 0 36px rgba(2, 12, 22, 0.16);
+}
+
+.admin-hero-panel {
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background:
+        radial-gradient(ellipse at 88% 14%, rgba(56, 189, 248, 0.22), transparent 35%),
+        linear-gradient(125deg, #102536 0%, #123b55 58%, #0e3046 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 20px 48px rgba(15, 40, 58, 0.18);
+}
+
 body {
     margin: 0;
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",

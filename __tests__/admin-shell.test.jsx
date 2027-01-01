@@ -135,7 +135,7 @@ describe('admin navigation and responsive workspace', () => {
         .getAttribute('href')
     ).toContain('section=bookings');
     expect(within(nav).getByRole('link', { name: /Reviews/ })).not.toBeNull();
-    expect(screen.getByText('Tanish Admin')).not.toBeNull();
+    expect(screen.getAllByText('Tanish Admin').length).toBeGreaterThan(0);
   });
 
   it('opens a deep-linked section on page load', async () => {

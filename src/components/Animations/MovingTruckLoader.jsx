@@ -5,6 +5,7 @@ export function MovingTruckLoader({
   subtext = 'Fast • Dependable • 24/7 Road Transit',
   size = 'md',
   fullScreen = true,
+  ariaLabel,
 }) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -298,19 +299,21 @@ export function MovingTruckLoader({
           </p>
         )}
 
-        {/* Animated Highway Progress Bar */}
-        <div className="mt-4 h-1.5 w-44 overflow-hidden rounded-full bg-slate-200">
-          <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-sky-500 via-sky-600 to-sky-700"
-            initial={{ x: '-100%' }}
-            animate={{ x: '100%' }}
-            transition={{
-              duration: 1.2,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          />
-        </div>
+        {/* Indeterminate motion is hidden for reduced-motion preferences. */}
+        {!shouldReduceMotion && (
+          <div aria-hidden="true" className="mt-4 h-1.5 w-44 overflow-hidden rounded-full bg-slate-200">
+            <motion.div
+              className="h-full rounded-full bg-gradient-to-r from-sky-500 via-sky-600 to-sky-700"
+              initial={{ x: '-100%' }}
+              animate={{ x: '100%' }}
+              transition={{
+                duration: 1.2,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -322,12 +325,13 @@ export function MovingTruckLoader({
   return (
     <motion.div
       role="status"
-      aria-label="Loading page"
+      aria-label={ariaLabel || text}
+      aria-busy="true"
       className="fixed inset-0 z-[9999] flex items-center justify-center bg-white/95 backdrop-blur-md"
-      initial={{ opacity: 0 }}
+      initial={shouldReduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
+      transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
     >
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl shadow-slate-950/15 sm:p-8">
         {content}

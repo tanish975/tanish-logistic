@@ -222,7 +222,7 @@ const ReviewsView = ({ reviews, onRefresh }) => {
         ].map((item) => (
           <div
             key={item.label}
-            className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:p-5"
+            className="admin-glass-panel min-w-0 rounded-2xl border p-4 sm:p-5"
           >
             <div className="flex items-start justify-between gap-2">
               <p className="text-sm font-semibold text-slate-500">
@@ -243,7 +243,7 @@ const ReviewsView = ({ reviews, onRefresh }) => {
       </section>
 
       {showAddForm && (
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:p-6">
+        <div className="admin-glass-panel rounded-2xl border p-5 sm:p-6">
           <h3 className="text-base font-bold text-slate-900">
             Add external review
           </h3>
@@ -349,7 +349,7 @@ const ReviewsView = ({ reviews, onRefresh }) => {
       )}
 
       <div
-        className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:p-6"
+        className="admin-glass-panel rounded-2xl border p-5 sm:p-6"
         role="region"
         aria-label="Review activity"
       >
@@ -402,7 +402,7 @@ const ReviewsView = ({ reviews, onRefresh }) => {
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+      <div className="admin-glass-panel overflow-hidden rounded-2xl border">
         <div className="space-y-4 border-b border-slate-100 px-4 py-5 sm:px-5">
           <div>
             <h3 className="text-base font-bold text-slate-900">Review list</h3>

@@ -162,8 +162,9 @@ const Book = () => {
       <Toaster richColors position="top-right" />
       {isSubmitting && (
         <MovingTruckLoader
-          text="Verifying Vehicle Placement & Booking..."
-          subtext="Transmitting shipment details to commercial dispatch..."
+          ariaLabel="Submitting booking request"
+          text="Submitting booking request..."
+          subtext="Sending your shipment details to dispatch for confirmation."
         />
       )}
 
@@ -215,49 +216,72 @@ const Book = () => {
           {/* Progress Stepper Bar */}
           {step < 5 && (
             <div className="mb-10 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <ol
+                aria-label="Booking progress"
+                className="grid list-none grid-cols-2 gap-2 p-0 sm:gap-4 md:grid-cols-4"
+              >
                 {steps.map((s) => {
                   const isActive = step === s.number;
                   const isDone = step > s.number;
                   return (
-                    <div
+                    <li
                       key={s.number}
-                      className={`flex items-center gap-3 rounded-xl p-3 transition ${
+                      aria-current={isActive ? 'step' : undefined}
+                      className={`relative isolate flex min-h-[72px] items-center gap-3 overflow-hidden rounded-xl p-3 transition-colors duration-200 ${
                         isActive
-                          ? 'bg-sky-50 border border-sky-200'
+                          ? 'border border-transparent'
                           : isDone
-                          ? 'bg-emerald-50/60 border border-emerald-100'
-                          : 'opacity-60'
+                            ? 'border border-emerald-100 bg-emerald-50/60'
+                            : 'border border-transparent opacity-60'
                       }`}
                     >
-                      <div
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-bold text-sm ${
+                      {isActive && (
+                        <motion.span
+                          layoutId="booking-active-step"
+                          aria-hidden="true"
+                          className="absolute inset-0 z-0 rounded-xl border border-sky-200 bg-sky-50"
+                          transition={{
+                            layout: {
+                              duration: shouldReduceMotion ? 0 : 0.24,
+                              ease: 'easeOut',
+                            },
+                          }}
+                        />
+                      )}
+                      <span
+                        className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-sm font-bold ${
                           isActive
                             ? 'bg-sky-700 text-white'
                             : isDone
-                            ? 'bg-emerald-600 text-white'
-                            : 'bg-slate-200 text-slate-700'
+                              ? 'bg-emerald-600 text-white'
+                              : 'bg-slate-200 text-slate-700'
                         }`}
                       >
-                        {isDone ? <CheckCircle2 className="h-5 w-5" /> : s.number}
-                      </div>
-                      <div className="min-w-0">
-                        <p className={`text-xs font-bold truncate ${isActive ? 'text-sky-950' : 'text-slate-900'}`}>
+                        {isDone ? (
+                          <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                        ) : (
+                          s.number
+                        )}
+                      </span>
+                      <span className="relative z-10 min-w-0">
+                        <span className={`block truncate text-xs font-bold ${isActive ? 'text-sky-950' : 'text-slate-900'}`}>
                           {s.title}
-                        </p>
-                        <p className="text-[11px] text-slate-500 truncate">{s.sub}</p>
-                      </div>
-                    </div>
+                        </span>
+                        <span className="block truncate text-[11px] text-slate-500">
+                          {s.sub}
+                        </span>
+                      </span>
+                    </li>
                   );
                 })}
-              </div>
+              </ol>
             </div>
           )}
 
           <div className="grid gap-10 lg:grid-cols-[1fr_380px] lg:items-start">
             {/* Form Column */}
             <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm">
-              <form onSubmit={handleSubmit}>
+              <form onSubmit={handleSubmit} aria-busy={isSubmitting || undefined}>
                 <div aria-hidden="true" className="hidden">
                   <label htmlFor="booking-website">Website (leave empty)</label>
                   <input id="booking-website" name="website" type="text" tabIndex={-1} autoComplete="off"
@@ -540,7 +564,7 @@ const Book = () => {
                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
                       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
                         <p className="text-xs font-bold uppercase tracking-wider text-sky-700">01. Cargo Specifications</p>
-                        <button type="button" onClick={() => setStep(1)} className="text-xs font-bold text-sky-700 hover:underline">
+                        <button type="button" onClick={() => setStep(1)} className="inline-flex min-h-9 items-center rounded-full px-2 text-xs font-bold text-sky-700 hover:underline">
                           Edit
                         </button>
                       </div>
@@ -562,7 +586,7 @@ const Book = () => {
                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
                       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
                         <p className="text-xs font-bold uppercase tracking-wider text-sky-700">02. Route & Schedule</p>
-                        <button type="button" onClick={() => setStep(2)} className="text-xs font-bold text-sky-700 hover:underline">
+                        <button type="button" onClick={() => setStep(2)} className="inline-flex min-h-9 items-center rounded-full px-2 text-xs font-bold text-sky-700 hover:underline">
                           Edit
                         </button>
                       </div>
@@ -580,7 +604,7 @@ const Book = () => {
                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
                       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
                         <p className="text-xs font-bold uppercase tracking-wider text-sky-700">03. Shipper Entity</p>
-                        <button type="button" onClick={() => setStep(3)} className="text-xs font-bold text-sky-700 hover:underline">
+                        <button type="button" onClick={() => setStep(3)} className="inline-flex min-h-9 items-center rounded-full px-2 text-xs font-bold text-sky-700 hover:underline">
                           Edit
                         </button>
                       </div>
@@ -629,7 +653,7 @@ const Book = () => {
                         {isSubmitting ? (
                           <>
                             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                            <span>Confirming Booking...</span>
+                            <span>Submitting request...</span>
                           </>
                         ) : (
                           <>

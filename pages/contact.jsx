@@ -451,7 +451,7 @@ const ReviewForm = () => {
                     type="button"
                     onClick={() => setReviewData({ ...reviewData, rating: star })}
                     aria-label={`Rate ${star} out of 5 stars`}
-                    className={`p-1.5 transition ${star <= reviewData.rating ? 'text-amber-400' : 'text-slate-200 hover:text-amber-300'}`}
+                    className={`rounded-full p-1.5 transition ${star <= reviewData.rating ? 'text-amber-400' : 'text-slate-200 hover:text-amber-300'}`}
                   >
                     <Star className="h-8 w-8 fill-current" />
                   </button>
