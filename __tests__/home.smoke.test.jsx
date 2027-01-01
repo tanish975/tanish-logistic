@@ -27,6 +27,8 @@ describe('Home page smoke test (SSR render)', () => {
     expect(html).toContain('preload="auto"');
     expect(html).toContain('preload="metadata"');
     expect(html).toContain('preload="none"');
+    expect(html).not.toContain('Pause video rotation');
+    expect(html).not.toContain('Enable hero video and motion effects');
 
     // Coverage marquee (magicui)
     expect(html).toContain('Cities and industrial hubs served');

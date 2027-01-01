@@ -21,12 +21,6 @@
     </filter>
   </defs>
 
-  <style>
-    @media (prefers-reduced-motion: reduce) {
-      .glint-dot { display: none !important; }
-    }
-  </style>
-
   <!-- Continuous write-on: T bar, T/L stems together, then L sweep. -->
   <!-- Calibrated dash lengths keep the mirrored glow and primary strokes in sync. -->
   <!-- Ambient glow strokes -->

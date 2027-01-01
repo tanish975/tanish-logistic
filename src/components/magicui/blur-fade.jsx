@@ -7,7 +7,7 @@ import { useMotionPreference } from '@/lib/MotionPreferenceContext';
 /**
  * BlurFade — scroll-triggered blur + fade entrance.
  * Adapted from magicui (MIT, https://magicui.design) for Tailwind v3 +
- * framer-motion, with prefers-reduced-motion support.
+ * framer-motion.
  */
 export function BlurFade({
   children,

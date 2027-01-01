@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
  * BorderBeam — a glowing gradient beam travelling along an element's border.
  * Parent element should be `relative overflow-hidden` with a rounded corner.
  * Adapted from magicui (MIT, https://magicui.design) for Tailwind v3 inline
- * mask styles + framer-motion, with prefers-reduced-motion support.
+ * mask styles + framer-motion.
  */
 export function BorderBeam({
   className,
