@@ -14,8 +14,6 @@ import {
   ArrowRight,
   CheckCircle2,
   MapPin,
-  Pause,
-  Play,
   Route,
   ShieldCheck,
   Truck,
@@ -200,50 +198,20 @@ const itemVariants = (reduceMotion) => ({
 
 const Home = () => {
   const settings = useSettings();
-  const { motionEnabled, setMotionEnabled } = useMotionPreference();
+  const { motionEnabled } = useMotionPreference();
   const shouldReduceMotion = !motionEnabled;
   const slogan = settings.slogan || 'Driven by Trust, Powered by Roads';
   const primaryColor = settings.primaryColor || '#0369A1';
   const [currentHeroIndex, setCurrentHeroIndex] = React.useState(0);
   const [hasInitialHeroFrame, setHasInitialHeroFrame] = React.useState(false);
-  const [isManuallyPaused, setIsManuallyPaused] = React.useState(false);
-  const [isHeroHovered, setIsHeroHovered] = React.useState(false);
-  const [isHeroFocused, setIsHeroFocused] = React.useState(false);
-  const [isResumeOverride, setIsResumeOverride] = React.useState(false);
-  const isPaused = Boolean(
-    shouldReduceMotion ||
-    isManuallyPaused ||
-    ((isHeroHovered || isHeroFocused) && !isResumeOverride)
-  );
-
-  const toggleVideoRotation = () => {
-    if (isPaused) {
-      if (shouldReduceMotion) setMotionEnabled(true);
-      setIsManuallyPaused(false);
-      setIsResumeOverride(isHeroHovered || isHeroFocused);
-      return;
-    }
-
-    setIsManuallyPaused(true);
-    setIsResumeOverride(false);
-  };
-
-  const handleHeroBlur = (event) => {
-    if (!event.currentTarget.contains(event.relatedTarget)) {
-      setIsHeroFocused(false);
-      if (!isHeroHovered) setIsResumeOverride(false);
-    }
-  };
 
   React.useEffect(() => {
-    if (isPaused) return undefined;
-
     const interval = setInterval(() => {
       setCurrentHeroIndex((prevIndex) => (prevIndex + 1) % heroContent.length);
     }, 7000);
 
     return () => clearInterval(interval);
-  }, [isPaused]);
+  }, []);
 
   // Play only the active hero video; preload one upcoming video after the first frame is ready.
   const heroVideoRefs = React.useRef([]);
@@ -257,7 +225,7 @@ const Home = () => {
         video.pause();
       }
     });
-  }, [currentHeroIndex, shouldReduceMotion]);
+  }, [currentHeroIndex]);
 
   return (
     <div className="min-h-screen bg-white text-slate-950 font-sans">
@@ -275,63 +243,42 @@ const Home = () => {
       </Head>
 
       {/* Hero Section with Video Background */}
-      <section
-        className="relative isolate min-h-[calc(100dvh-5rem)] overflow-hidden bg-slate-950 text-white"
-        onFocus={() => setIsHeroFocused(true)}
-        onBlur={handleHeroBlur}
-        onMouseEnter={() => setIsHeroHovered(true)}
-        onMouseLeave={() => {
-          setIsHeroHovered(false);
-          if (!isHeroFocused) setIsResumeOverride(false);
-        }}
-      >
+      <section className="relative isolate min-h-[calc(100dvh-5rem)] overflow-hidden bg-slate-950 text-white">
         <div className="absolute inset-0 z-0 isolate">
-          {shouldReduceMotion ? (
-            <Image
-              src={heroContent[0].poster}
-              alt="Tanish Logistic fleet on road"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
-              quality={85}
-            />
-            ) : (
-              heroContent.map((content, idx) => {
-                const isActive = idx === currentHeroIndex;
-                const isNext = idx === (currentHeroIndex + 1) % heroContent.length;
-                const shouldPreloadVideo = isActive || (hasInitialHeroFrame && isNext);
-                return (
-                  <motion.video
-                    key={content.video}
-                    ref={(el) => {
-                      heroVideoRefs.current[idx] = el;
-                    }}
-                    src={content.video}
-                    poster={content.poster}
-                    muted
-                    loop
-                    playsInline
-                    autoPlay={isActive}
-                    preload={shouldPreloadVideo ? 'auto' : isNext ? 'metadata' : 'none'}
-                    onLoadedData={idx === 0 ? () => setHasInitialHeroFrame(true) : undefined}
-                    className="absolute inset-0 h-full w-full object-cover"
-                    initial={false}
-                    animate={{ opacity: isActive ? 1 : 0 }}
-                    transition={{
-                      duration: 0.7,
-                      ease: 'easeOut',
-                      // Outgoing video stays fully visible while the incoming
-                      // one (on top, higher z-index) fades over it — then it
-                      // fades out hidden underneath. No empty gap, ever.
-                      delay: isActive ? 0 : 0.7,
-                    }}
-                    style={{ zIndex: isActive ? 2 : 1 }}
-                    aria-hidden="true"
-                  />
-                );
-              })
-            )}
+          {heroContent.map((content, idx) => {
+            const isActive = idx === currentHeroIndex;
+            const isNext = idx === (currentHeroIndex + 1) % heroContent.length;
+            const shouldPreloadVideo = isActive || (hasInitialHeroFrame && isNext);
+            return (
+              <motion.video
+                key={content.video}
+                ref={(el) => {
+                  heroVideoRefs.current[idx] = el;
+                }}
+                src={content.video}
+                poster={content.poster}
+                muted
+                loop
+                playsInline
+                autoPlay={isActive}
+                preload={shouldPreloadVideo ? 'auto' : isNext ? 'metadata' : 'none'}
+                onLoadedData={idx === 0 ? () => setHasInitialHeroFrame(true) : undefined}
+                className="absolute inset-0 h-full w-full object-cover"
+                initial={false}
+                animate={{ opacity: isActive ? 1 : 0 }}
+                transition={{
+                  duration: 0.7,
+                  ease: 'easeOut',
+                  // Outgoing video stays fully visible while the incoming
+                  // one (on top, higher z-index) fades over it — then it
+                  // fades out hidden underneath. No empty gap, ever.
+                  delay: isActive ? 0 : 0.7,
+                }}
+                style={{ zIndex: isActive ? 2 : 1 }}
+                aria-hidden="true"
+              />
+            );
+          })}
           {/*
               Readability gradient: dark only behind the left text column,
               fading out so the video stays vivid like the reference design.
@@ -422,27 +369,6 @@ const Home = () => {
             </motion.div>
           </motion.div>
 
-          {/* Offer an explicit opt-in when the system has motion reduced. */}
-          <button
-            type="button"
-            onClick={toggleVideoRotation}
-            className="absolute bottom-8 right-6 z-30 inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-white/20 bg-slate-900/70 px-3 text-white shadow-lg backdrop-blur-md transition hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:right-8"
-            aria-label={
-              isPaused
-                ? shouldReduceMotion
-                  ? 'Enable hero video and motion effects'
-                  : 'Resume video rotation'
-                : 'Pause video rotation'
-            }
-            title={
-              isPaused && shouldReduceMotion
-                ? 'Enable hero video and motion effects'
-                : undefined
-            }
-          >
-            {isPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
-            {shouldReduceMotion && <span className="text-xs font-semibold">Enable motion</span>}
-          </button>
         </div>
       </section>
 

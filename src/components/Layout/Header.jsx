@@ -7,7 +7,7 @@ import { useSettings } from '../../lib/SettingsContext';
 import { useMotionPreference } from '../../lib/MotionPreferenceContext';
 import BrandLogo from './BrandLogo';
 import { Button } from '../ui/button';
-import { Menu, X, ArrowRight, Sparkles, Pause } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 
 const mainNavLinks = [
   { href: '/', label: 'Home' },
@@ -50,7 +50,7 @@ function ActiveFrostedCapsule({ layoutId, shouldReduceMotion }) {
 }
 
 export const Header = () => {
-  const { motionEnabled, setMotionEnabled } = useMotionPreference();
+  const { motionEnabled } = useMotionPreference();
   const shouldReduceMotion = !motionEnabled;
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
@@ -154,16 +154,6 @@ export const Header = () => {
                 Admin
               </Link>
             )}
-            <button
-              type="button"
-              onClick={() => setMotionEnabled(!motionEnabled)}
-              aria-label={motionEnabled ? 'Turn off animations and effects' : 'Turn on animations and effects'}
-              aria-pressed={motionEnabled}
-              title={motionEnabled ? 'Motion effects on — click to turn off' : 'Motion effects off — click to turn on'}
-              className="ml-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-sky-100 backdrop-blur-md transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 lg:hidden"
-            >
-              {motionEnabled ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Sparkles className="h-4 w-4" aria-hidden="true" />}
-            </button>
           </nav>
 
           {/* Action CTAs */}
@@ -190,16 +180,6 @@ export const Header = () => {
                 <span className="relative z-10">Book Transport</span>
               </Link>
             </Button>
-            <button
-              type="button"
-              onClick={() => setMotionEnabled(!motionEnabled)}
-              aria-label={motionEnabled ? 'Turn off animations and effects' : 'Turn on animations and effects'}
-              aria-pressed={motionEnabled}
-              title={motionEnabled ? 'Motion effects on — click to turn off' : 'Motion effects off — click to turn on'}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-sky-100 backdrop-blur-md transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
-            >
-              {motionEnabled ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Sparkles className="h-4 w-4" aria-hidden="true" />}
-            </button>
             <Button
               asChild
               size="sm"
@@ -274,18 +254,6 @@ export const Header = () => {
                 </Link>
               );
             })}
-            <button
-              type="button"
-              onClick={() => setMotionEnabled(!motionEnabled)}
-              aria-pressed={motionEnabled}
-              className="mt-2 flex min-h-11 w-full items-center gap-3 rounded-full border border-white/10 bg-white/[0.06] px-4 text-left text-sm font-semibold text-slate-100 backdrop-blur-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
-            >
-              {motionEnabled ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Sparkles className="h-4 w-4" aria-hidden="true" />}
-              <span>{motionEnabled ? 'Turn off motion effects' : 'Enable motion effects'}</span>
-              <span className="ml-auto text-xs font-bold uppercase tracking-wider text-sky-200">
-                {motionEnabled ? 'On' : 'Off'}
-              </span>
-            </button>
             {isAdmin && (
               <Link
                 href="/admin"

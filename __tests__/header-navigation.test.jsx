@@ -79,4 +79,19 @@ describe('primary navigation active capsule', () => {
     expect(bookingLink.getAttribute('aria-current')).toBe('page');
     expect(bookingLink.querySelector('[aria-hidden="true"]')).toBeTruthy();
   });
+
+  it('does not expose controls for turning motion off in the header or mobile drawer', () => {
+    useRouter.mockReturnValue({ pathname: '/' });
+    render(<Header />);
+
+    expect(
+      screen.queryByRole('button', { name: /motion effects|animations and effects/i })
+    ).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
+
+    expect(
+      screen.queryByRole('button', { name: /motion effects|animations and effects/i })
+    ).toBeNull();
+  });
 });
