@@ -87,41 +87,78 @@ export default function DashboardView({
   const maxActivity = Math.max(1, ...activity.map((day) => day.count));
   const recent = bookings.slice(0, 5);
 
+  const syncLabel =
+    loadState === 'loading'
+      ? 'Syncing bookings'
+      : loadState === 'error'
+        ? 'Data unavailable'
+        : 'Bookings up to date';
+  const syncTone =
+    loadState === 'error'
+      ? 'bg-rose-400'
+      : isLoading
+        ? 'bg-amber-300 animate-pulse'
+        : 'bg-emerald-300';
+
   return (
     <div className="space-y-6 pb-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold tracking-wide text-sky-700">
-            FREIGHT OPERATIONS
-          </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-950 sm:text-[28px]">
-            Your operations at a glance
-          </h2>
-          <p className="mt-1.5 text-sm leading-6 text-slate-600">
-            Track your bookings and keep your dispatch desk moving.
-          </p>
+      <section
+        aria-labelledby="admin-overview-title"
+        className="admin-hero-panel relative isolate rounded-[1.5rem] p-5 text-white sm:p-7 lg:p-8"
+      >
+        <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex min-w-0 items-start gap-4">
+            <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.08] text-sky-200 shadow-inner backdrop-blur-md sm:flex">
+              <Truck className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-sky-200 sm:text-xs">
+                Freight operations
+              </p>
+              <h2
+                id="admin-overview-title"
+                className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+              >
+                Your operations at a glance
+              </h2>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-slate-300">
+                Track bookings, monitor shipment activity, and keep your dispatch desk moving.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5 lg:justify-end">
+            <span
+              role="status"
+              aria-live="polite"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 text-xs font-semibold text-slate-100 backdrop-blur-md"
+            >
+              <span
+                aria-hidden="true"
+                className={`h-2 w-2 rounded-full ${syncTone}`}
+              />
+              {syncLabel}
+            </span>
+            <button
+              type="button"
+              onClick={onRefresh}
+              disabled={isLoading}
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.08] px-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 disabled:cursor-wait disabled:opacity-60"
+            >
+              <RefreshCw
+                className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`}
+                aria-hidden="true"
+              />
+              Refresh
+            </button>
+            <Link
+              href="/book"
+              className="liquid-glass-button relative isolate inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/70 bg-white px-4 text-sm font-bold text-slate-900 shadow-lg transition hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#123b55]"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" /> New booking
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={onRefresh}
-            disabled={isLoading}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 disabled:cursor-wait disabled:opacity-60"
-          >
-            <RefreshCw
-              className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`}
-              aria-hidden="true"
-            />
-            Refresh
-          </button>
-          <Link
-            href="/book"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-sky-700 px-3.5 text-sm font-semibold text-white transition hover:bg-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
-          >
-            <Plus className="h-4 w-4" aria-hidden="true" /> New booking
-          </Link>
-        </div>
-      </div>
+      </section>
 
       {loadState === 'error' && (
         <div
@@ -133,7 +170,7 @@ export default function DashboardView({
           <button
             type="button"
             onClick={onRefresh}
-            className="font-bold underline underline-offset-2"
+            className="inline-flex min-h-9 items-center rounded-full px-2 font-bold underline underline-offset-2"
           >
             Retry
           </button>
@@ -147,7 +184,7 @@ export default function DashboardView({
         {statDetails.map(({ key, label, detail, icon: Icon, iconClass }) => (
           <div
             key={key}
-            className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:p-5"
+            className="admin-glass-panel min-w-0 rounded-2xl border p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none sm:p-5"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
@@ -172,7 +209,7 @@ export default function DashboardView({
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(280px,1fr)]">
         <section
           aria-label="Booking activity"
-          className="min-w-0 rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:p-6"
+          className="admin-glass-panel min-w-0 rounded-2xl border p-5 sm:p-6"
         >
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -261,7 +298,7 @@ export default function DashboardView({
 
         <section
           aria-labelledby="status-breakdown-title"
-          className="rounded-xl border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:p-6"
+          className="admin-glass-panel rounded-2xl border p-5 sm:p-6"
         >
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -316,7 +353,7 @@ export default function DashboardView({
 
       <section
         aria-labelledby="recent-bookings-title"
-        className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+        className="admin-glass-panel overflow-hidden rounded-2xl border"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-5 sm:px-6">
           <div>
@@ -392,12 +429,34 @@ export default function DashboardView({
             </ul>
           </>
         ) : (
-          <div className="px-5 py-10 text-center text-sm text-slate-500">
-            {isLoading
-              ? 'Loading recent bookings…'
-              : loadState === 'error'
-                ? 'Recent bookings are unavailable.'
-                : 'No bookings yet. New requests will appear here.'}
+          <div className="px-5 py-10 text-center">
+            {isLoading ? (
+              <p role="status" className="text-sm text-slate-500">
+                Loading recent bookings…
+              </p>
+            ) : loadState === 'error' ? (
+              <p role="alert" className="text-sm text-slate-600">
+                Recent bookings are unavailable.
+              </p>
+            ) : (
+              <div className="mx-auto flex max-w-sm flex-col items-center">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100/80 text-sky-800 ring-1 ring-white">
+                  <Package className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <p className="mt-4 text-sm font-bold text-slate-900">
+                  No bookings yet
+                </p>
+                <p className="mt-1 text-sm leading-6 text-slate-500">
+                  New shipment requests will show up here as soon as they arrive.
+                </p>
+                <Link
+                  href="/book"
+                  className="liquid-glass-button relative isolate mt-5 inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-sky-700/15 bg-white/80 px-4 text-sm font-semibold text-sky-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600"
+                >
+                  Create a booking <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            )}
           </div>
         )}
       </section>

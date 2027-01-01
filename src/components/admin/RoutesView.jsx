@@ -53,7 +53,7 @@ const RoutesView = () => {
           Refresh
         </button>
       </div>
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+      <div className="admin-glass-panel overflow-hidden rounded-2xl border">
         <div className="px-5 py-4">
           <h3 className="text-sm font-bold text-slate-900">Route frequency</h3>
           <p className="mt-1 text-xs text-slate-500">
@@ -76,7 +76,7 @@ const RoutesView = () => {
             <button
               type="button"
               onClick={fetchPopularRoutes}
-              className="font-semibold text-sky-700 underline underline-offset-2"
+              className="inline-flex min-h-9 items-center rounded-full px-2 font-semibold text-sky-700 underline underline-offset-2"
             >
               Try again
             </button>

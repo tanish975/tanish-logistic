@@ -1,5 +1,7 @@
+import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { Building2, Mail, MapPin, Phone, ArrowRight } from 'lucide-react';
+import { Building2, Eye, EyeOff, Mail, MapPin, Phone, ArrowRight } from 'lucide-react';
 import { useSettings } from '../../lib/SettingsContext';
 import { serviceCapabilities } from '../../lib/serviceCapabilities';
 import BrandLogo from './BrandLogo';
@@ -25,6 +27,91 @@ const customerGuideLinks = [
   { href: '/guides/shipment-updates/', label: 'Shipment Updates & POD' },
 ];
 
+function FleetGalleryPreviewLink({ href, label }) {
+  const [isHovered, setIsHovered] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
+  const [isPinned, setIsPinned] = useState(false);
+  const [isDismissed, setIsDismissed] = useState(false);
+  const isPreviewOpen = isPinned || (!isDismissed && (isHovered || hasFocus));
+
+  const togglePreview = () => {
+    if (isPreviewOpen) {
+      setIsPinned(false);
+      setIsDismissed(true);
+    } else {
+      setIsPinned(true);
+      setIsDismissed(false);
+    }
+  };
+
+  return (
+    <div
+      className={`relative ${isPreviewOpen ? 'z-20' : ''}`}
+      onMouseEnter={() => {
+        setIsHovered(true);
+        setIsDismissed(false);
+      }}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={() => {
+        setHasFocus(true);
+        setIsDismissed(false);
+      }}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setHasFocus(false);
+          setIsDismissed(false);
+        }
+      }}
+    >
+      <div className="flex min-h-11 items-center gap-2">
+        <Link
+          href={href}
+          className="flex min-h-11 flex-1 items-center gap-2 rounded-sm text-slate-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+        >
+          <ArrowRight className="h-3 w-3 shrink-0 text-slate-500" aria-hidden="true" />
+          <span>{label}</span>
+        </Link>
+        <button
+          type="button"
+          onClick={togglePreview}
+          aria-controls="footer-fleet-preview"
+          aria-expanded={isPreviewOpen}
+          aria-label={`${isPreviewOpen ? 'Hide' : 'Show'} fleet photo preview`}
+          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+        >
+          {isPreviewOpen ? (
+            <EyeOff className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <Eye className="h-4 w-4" aria-hidden="true" />
+          )}
+        </button>
+      </div>
+      <div
+        id="footer-fleet-preview"
+        aria-hidden={!isPreviewOpen}
+        className={`absolute bottom-full left-0 z-30 mb-3 w-56 overflow-hidden rounded-xl border border-slate-700 bg-slate-900 p-2 shadow-xl transition-[opacity,transform,visibility] duration-200 motion-reduce:transition-none ${
+          isPreviewOpen
+            ? 'pointer-events-auto visible translate-y-0 opacity-100'
+            : 'pointer-events-none invisible translate-y-2 opacity-0'
+        }`}
+      >
+        <div className="relative aspect-video overflow-hidden rounded-lg">
+          <Image
+            src="/gallery/Picture4.png"
+            alt="Commercial transport vehicles staged at a depot"
+            fill
+            sizes="224px"
+            className="object-cover"
+          />
+        </div>
+        <p className="px-2 pb-1 pt-2 text-xs font-semibold text-slate-200">
+          Fleet &amp; Infrastructure
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export const Footer = () => {
   const settings = useSettings();
 
@@ -38,28 +125,36 @@ export const Footer = () => {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1.4fr]">
           {/* Brand Column */}
-          <div>
-            <Link href="/" className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
-              <BrandLogo
-                src={logoUrl}
-                alt={`${siteName} Logo`}
-                className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
-              />
-              <div>
-                <span className="text-2xl font-extrabold tracking-tight text-white">{siteName}</span>
-                <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Enterprise Road Freight</span>
-              </div>
-            </Link>
-            <p className="mt-5 text-sm leading-relaxed text-slate-400 max-w-sm">
-              Strategic B2B road transport for industrial manufacturers, distributors, and logistics partners across India. Driven by trust, backed by road discipline.
-            </p>
-            <div className="mt-6 flex flex-col gap-2.5">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-300">
-                <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                Dispatch Operations: Open 24 Hours / 7 Days
-              </div>
-              <div className="text-xs text-slate-400">
-                GST Registered &bull; Carrier Compliant &bull; Transit Insured Options
+          <div className="relative isolate">
+            <BrandLogo
+              src={logoUrl}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-4 top-0 z-0 h-40 w-40 select-none opacity-[0.055] blur-[2px] sm:-right-2 sm:h-44 sm:w-44"
+            />
+            <div className="relative z-10">
+              <Link href="/" className="inline-flex min-h-12 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
+                <BrandLogo
+                  src={logoUrl}
+                  alt={`${siteName} Logo`}
+                  className="h-12 w-12 shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
+                />
+                <div>
+                  <span className="text-2xl font-extrabold tracking-tight text-white">{siteName}</span>
+                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Enterprise Road Freight</span>
+                </div>
+              </Link>
+              <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+                Strategic B2B road transport for industrial manufacturers, distributors, and logistics partners across India. Driven by trust, backed by road discipline.
+              </p>
+              <div className="mt-6 flex flex-col gap-2.5">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-300">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                  Dispatch Operations: Open 24 Hours / 7 Days
+                </div>
+                <div className="text-xs text-slate-400">
+                  GST Registered &bull; Carrier Compliant &bull; Transit Insured Options
+                </div>
               </div>
             </div>
           </div>
@@ -67,16 +162,20 @@ export const Footer = () => {
           {/* Company Links */}
           <nav aria-label="Company navigation">
             <p className="text-xs font-bold uppercase tracking-wider text-sky-400">Company</p>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-2 text-sm">
               {navigationLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-slate-300 hover:text-white transition flex items-center gap-1.5"
-                  >
-                    <ArrowRight className="h-3 w-3 text-slate-500" />
-                    <span>{link.label}</span>
-                  </Link>
+                  {link.href === '/Gallery' ? (
+                    <FleetGalleryPreviewLink href={link.href} label={link.label} />
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="flex min-h-11 items-center gap-2 rounded-sm text-slate-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                    >
+                      <ArrowRight className="h-3 w-3 text-slate-500" aria-hidden="true" />
+                      <span>{link.label}</span>
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -85,26 +184,26 @@ export const Footer = () => {
           {/* Freight Services */}
           <nav aria-label="Freight capabilities and customer guides">
             <p className="text-xs font-bold uppercase tracking-wider text-sky-400">Capabilities</p>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-2 text-sm">
               {serviceLinks.map((service) => (
                 <li key={service.href}>
                   <Link
                     href={service.href}
-                    className="text-slate-300 hover:text-white transition flex items-center gap-1.5"
+                    className="flex min-h-11 items-center gap-2 rounded-sm text-slate-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
                   >
-                    <ArrowRight className="h-3 w-3 text-slate-500" />
+                    <ArrowRight className="h-3 w-3 text-slate-500" aria-hidden="true" />
                     <span>{service.label}</span>
                   </Link>
                 </li>
               ))}
             </ul>
             <p className="mt-6 text-xs font-bold uppercase tracking-wider text-sky-400">Customer Guides</p>
-            <ul className="mt-3 space-y-2.5 text-sm">
+            <ul className="mt-3 space-y-2 text-sm">
               {customerGuideLinks.map((guide) => (
                 <li key={guide.href}>
                   <Link
                     href={guide.href}
-                    className="flex min-h-11 items-center gap-1.5 text-slate-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                    className="flex min-h-11 items-center gap-2 rounded-sm text-slate-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
                   >
                     <ArrowRight className="h-3 w-3 text-slate-500" aria-hidden="true" />
                     <span>{guide.label}</span>
@@ -142,17 +241,19 @@ export const Footer = () => {
                 </div>
               </div>
 
-              <div className="pt-2 flex flex-wrap gap-4 text-xs font-medium text-slate-300">
-                <a href="tel:+919924204744" className="flex items-center gap-1.5 hover:text-sky-300 transition">
-                  <Phone className="h-3.5 w-3.5 text-sky-400" />
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs font-medium text-slate-300">
+                <a
+                  href="tel:+919924204744"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-sm transition hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                >
+                  <Phone className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
                   +91 9924204744
                 </a>
-                <a href="tel:+919924204744" className="flex items-center gap-1.5 hover:text-sky-300 transition">
-                  <Phone className="h-3.5 w-3.5 text-sky-400" />
-                  +91 9924204744
-                </a>
-                <a href="mailto:tanishlogistic744@gmail.com" className="flex items-center gap-1.5 hover:text-sky-300 transition">
-                  <Mail className="h-3.5 w-3.5 text-sky-400" />
+                <a
+                  href="mailto:tanishlogistic744@gmail.com"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-sm transition hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                >
+                  <Mail className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
                   tanishlogistic744@gmail.com
                 </a>
               </div>
@@ -164,11 +265,11 @@ export const Footer = () => {
         <div className="mt-14 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>{copyright}</p>
           <nav aria-label="Footer utility navigation" className="flex min-w-0 flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:justify-end sm:gap-x-6">
-            <Link href="/about" className="hover:text-slate-200 transition">About Us</Link>
-            <Link href="/services" className="hover:text-slate-200 transition">Services</Link>
-            <Link href="/contact" className="hover:text-slate-200 transition">Dispatch Support</Link>
-            <Link href="/privacy" className="hover:text-slate-200 transition">Privacy Policy</Link>
-            <Link href="/book" className="text-sky-400 hover:text-sky-300 transition font-semibold">Book Shipment</Link>
+            <Link href="/about" className="inline-flex min-h-11 items-center rounded-sm px-1 transition hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">About Us</Link>
+            <Link href="/services" className="inline-flex min-h-11 items-center rounded-sm px-1 transition hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">Services</Link>
+            <Link href="/contact" className="inline-flex min-h-11 items-center rounded-sm px-1 transition hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">Dispatch Support</Link>
+            <Link href="/privacy" className="inline-flex min-h-11 items-center rounded-sm px-1 transition hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">Privacy Policy</Link>
+            <Link href="/book" className="inline-flex min-h-11 items-center rounded-sm px-1 font-semibold text-sky-400 transition hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">Book Shipment</Link>
           </nav>
         </div>
       </div>

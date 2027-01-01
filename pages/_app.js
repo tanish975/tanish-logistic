@@ -7,7 +7,6 @@ import { SettingsProvider, useSettings } from '../src/lib/SettingsContext';
 import { PageTransition } from '../src/components/Layout/PageTransition';
 import { ScrollProgress, ScrollToTop } from '../src/components/Layout/ScrollProgress';
 import { WhatsAppFloat } from '../src/components/Layout/WhatsAppFloat';
-import { PageLoader } from '../src/components/Animations';
 
 function MyApp({ Component, pageProps }) {
   const router = useRouter();
@@ -37,9 +36,8 @@ function MyApp({ Component, pageProps }) {
           {isAdminPage ? (
             <Component {...pageProps} />
           ) : (
-            <PageTransition>
-              <main className="flex-1">
-                {isLoading && <PageLoader />}
+            <PageTransition isLoading={isLoading}>
+              <main className="flex-1" aria-busy={isLoading || undefined}>
                 <Component {...pageProps} />
               </main>
             </PageTransition>

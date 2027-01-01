@@ -66,8 +66,8 @@ export default function AdminSidebar({
   const initial = name.charAt(0).toUpperCase();
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-[#102536] text-slate-200">
-      <div className="flex items-center gap-3 px-5 pb-7 pt-6">
+    <div className="admin-glass-panel-dark relative flex h-full min-h-0 flex-col text-slate-200">
+      <div className="flex items-center gap-3 border-b border-white/[0.08] bg-white/[0.025] px-5 pb-6 pt-6">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06]">
           <Image
             src="/logo.svg"
@@ -86,8 +86,8 @@ export default function AdminSidebar({
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-3">
-        <p className="px-3 pb-3 text-[11px] font-semibold tracking-wide text-slate-400">
-          WORKSPACE
+        <p className="px-3 pb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
+          Workspace
         </p>
         <nav aria-label="Admin navigation" className="space-y-1">
           {ADMIN_SECTIONS.map(({ id, label, icon: Icon }) => {
@@ -114,7 +114,7 @@ export default function AdminSidebar({
                   )
                     onNavigate(id);
                 }}
-                className={`group relative flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${active ? 'bg-white/[0.11] text-white' : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'}`}
+                className={`group relative flex min-h-11 items-center gap-3 rounded-xl border px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 ${active ? 'border-white/[0.12] bg-white/[0.09] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.09)] backdrop-blur-md' : 'border-transparent text-slate-300 hover:bg-white/[0.055] hover:text-white'}`}
               >
                 {active && (
                   <span
@@ -148,23 +148,25 @@ export default function AdminSidebar({
         </nav>
       </div>
 
-      <div className="border-t border-white/10 p-4">
-        <div className="flex items-center gap-3 rounded-lg px-1 py-2">
-          <div
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-200 text-sm font-bold text-sky-950"
-            aria-hidden="true"
-          >
-            {initial}
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-white">{name}</p>
-            <p className="truncate text-xs text-slate-400">Administrator</p>
+      <div className="border-t border-white/10 bg-black/[0.08] p-4">
+        <div className="rounded-xl border border-white/[0.08] bg-white/[0.045] p-2.5 backdrop-blur-md">
+          <div className="flex items-center gap-3">
+            <div
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-sky-200 to-blue-300 text-sm font-bold text-sky-950 shadow-sm"
+              aria-hidden="true"
+            >
+              {initial}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold text-white">{name}</p>
+              <p className="truncate text-xs text-slate-400">Administrator</p>
+            </div>
           </div>
         </div>
         <button
           type="button"
           onClick={onSignOut}
-          className="mt-2 flex min-h-10 w-full items-center gap-3 rounded-lg px-2 text-left text-sm font-medium text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
+          className="mt-2 flex min-h-10 w-full items-center gap-3 rounded-xl border border-transparent px-3 text-left text-sm font-medium text-slate-300 transition-colors hover:border-white/[0.08] hover:bg-white/[0.055] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
         >
           <LogOut className="h-4 w-4 text-slate-400" aria-hidden="true" />
           Sign out

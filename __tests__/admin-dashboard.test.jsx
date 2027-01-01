@@ -101,6 +101,29 @@ describe('admin overview', () => {
     expect(
       screen.getByRole('region', { name: 'Booking activity' })
     ).not.toBeNull();
+    expect(
+      screen
+        .getByRole('heading', { name: /operations at a glance/i })
+        .closest('section')
+        .className
+    ).toContain('admin-hero-panel');
+    expect(screen.getByRole('status').textContent).toContain('Bookings up to date');
+  });
+
+  it('offers a clear first-booking action when the workspace is confirmed empty', () => {
+    render(
+      <DashboardView
+        bookings={[]}
+        bookingStatus="ready"
+        onNavigate={jest.fn()}
+        onRefresh={jest.fn()}
+      />
+    );
+
+    expect(screen.getByText('No bookings yet')).not.toBeNull();
+    expect(
+      screen.getByRole('link', { name: /create a booking/i }).getAttribute('href')
+    ).toBe('/book');
   });
 
   it('does not present zero bookings as fact when data fails to load', () => {

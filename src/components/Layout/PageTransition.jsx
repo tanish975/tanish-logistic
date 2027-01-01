@@ -1,38 +1,23 @@
-'use client';
+import { AnimatePresence, useReducedMotion } from 'framer-motion';
+import { PageLoader } from '../Animations';
 
-import { motion, AnimatePresence } from 'framer-motion';
-import { useRouter } from 'next/router';
+/**
+ * Reuse the existing animated brand loader as the route cover instead of
+ * stacking a second page-motion effect on top of it. Page content stays in the
+ * server-rendered HTML, and reduced-motion users skip the cover entirely.
+ */
+export function PageTransition({ children, isLoading = false }) {
+  const shouldReduceMotion = useReducedMotion();
 
-const pageVariants = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -20 },
-};
-
-const pageTransition = {
-  type: 'tween',
-  ease: 'easeOut',
-  duration: 0.3,
-};
-
-export function PageTransition({ children }) {
-  const router = useRouter();
-
-  // Keep page content in the server-rendered HTML so the shell cannot show the footer alone.
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={router.pathname}
-        initial="initial"
-        animate="animate"
-        exit="exit"
-        variants={pageVariants}
-        transition={pageTransition}
-        className="min-h-screen"
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <>
+      <AnimatePresence initial={false}>
+        {isLoading && !shouldReduceMotion && (
+          <PageLoader key="page-logo-cover" />
+        )}
+      </AnimatePresence>
+      <div className="min-h-screen">{children}</div>
+    </>
   );
 }
 

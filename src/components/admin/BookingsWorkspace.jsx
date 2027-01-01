@@ -63,6 +63,40 @@ function DeleteButton({ booking, onDelete }) {
   );
 }
 
+function BookingListSkeleton() {
+  const rows = [0, 1, 2];
+  const bar = 'block rounded bg-slate-200/80';
+
+  return (
+    <div
+      role="status"
+      aria-label="Loading bookings"
+      aria-busy="true"
+      className="border-t border-slate-100"
+    >
+      <span className="sr-only">Loading bookings…</span>
+      <div className="divide-y divide-slate-100" aria-hidden="true">
+        {rows.map((row) => (
+          <div
+            key={row}
+            className="grid grid-cols-2 gap-x-4 gap-y-3 px-4 py-4 sm:px-5 md:grid-cols-[minmax(7rem,1fr)_minmax(10rem,1.4fr)_minmax(12rem,1.6fr)_minmax(7rem,0.9fr)_minmax(8rem,1fr)_5rem] md:items-center"
+          >
+            <div className="space-y-2">
+              <span className={`${bar} h-4 w-24`} />
+              <span className={`${bar} h-3 w-16 md:hidden`} />
+            </div>
+            <span className={`${bar} h-4 w-32 max-w-full`} />
+            <span className={`${bar} col-span-2 h-3 w-4/5 md:col-span-1 md:w-full`} />
+            <span className={`${bar} h-3 w-20 max-w-full`} />
+            <span className={`${bar} h-8 w-28 max-w-full rounded-md`} />
+            <span className={`${bar} h-8 w-16 max-w-full rounded-md`} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function BookingsWorkspace({
   bookings,
   totalCount,
@@ -111,14 +145,14 @@ export default function BookingsWorkspace({
           </button>
           <Link
             href="/book"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-sky-700 px-3.5 text-sm font-semibold text-white transition hover:bg-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
+            className="liquid-glass-button relative isolate inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-sky-700 px-3.5 text-sm font-semibold text-white transition hover:bg-sky-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2"
           >
             <Plus className="h-4 w-4" aria-hidden="true" /> New booking
           </Link>
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+      <div className="admin-glass-panel overflow-hidden rounded-2xl border">
         <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:p-5">
           <div className="relative min-w-0 flex-1">
             <Search
@@ -185,18 +219,13 @@ export default function BookingsWorkspace({
             <button
               type="button"
               onClick={onRefresh}
-              className="font-semibold text-sky-700 underline underline-offset-2"
+              className="inline-flex min-h-9 items-center rounded-full px-2 font-semibold text-sky-700 underline underline-offset-2"
             >
               Try again
             </button>
           </div>
         ) : isLoading ? (
-          <div
-            className="border-t border-slate-100 px-5 py-10 text-center text-sm text-slate-500"
-            role="status"
-          >
-            Loading bookings…
-          </div>
+          <BookingListSkeleton />
         ) : bookings.length === 0 ? (
           <div className="border-t border-slate-100 px-5 py-12 text-center">
             <p className="text-sm font-semibold text-slate-800">

@@ -64,8 +64,8 @@ const SettingsPage = ({ embedded = false }) => {
             {embedded ? <><h2 className="text-2xl font-bold tracking-tight text-slate-950">Site settings</h2><p className="text-sm text-slate-600">Manage your website information and configuration.</p></> : <h1 className="text-xl font-bold">Site Settings</h1>}
           </header>
           <Content className={embedded ? 'min-w-0' : 'grid flex-1 items-start gap-4 p-4 sm:px-6 sm:py-0 md:gap-8'}>
-            {loadState === 'loading' ? <p role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">Loading settings…</p> : loadState === 'error' ? <p role="alert" className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">Could not load settings. <button type="button" onClick={fetchSettings} className="font-semibold text-sky-700 underline underline-offset-2">Try again</button></p> : <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-              <Card>
+            {loadState === 'loading' ? <p role="status" className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">Loading settings…</p> : loadState === 'error' ? <p role="alert" className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">Could not load settings. <button type="button" onClick={fetchSettings} className="inline-flex min-h-9 items-center rounded-full px-2 font-semibold text-sky-700 underline underline-offset-2">Try again</button></p> : <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+              <Card className="admin-glass-panel">
                 <CardHeader>
                   <CardTitle className="text-base font-bold leading-6 text-slate-900">General Information</CardTitle>
                 </CardHeader>
@@ -90,7 +90,7 @@ const SettingsPage = ({ embedded = false }) => {
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="admin-glass-panel">
                 <CardHeader>
                   <CardTitle className="text-base font-bold leading-6 text-slate-900">Appearance and Theming</CardTitle>
                 </CardHeader>
@@ -144,7 +144,7 @@ const SettingsPage = ({ embedded = false }) => {
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="admin-glass-panel">
                 <CardHeader>
                   <CardTitle className="text-base font-bold leading-6 text-slate-900">Integration security</CardTitle>
                 </CardHeader>
@@ -153,7 +153,7 @@ const SettingsPage = ({ embedded = false }) => {
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="admin-glass-panel">
                 <CardHeader>
                   <CardTitle className="text-base font-bold leading-6 text-slate-900">Content Management Defaults</CardTitle>
                 </CardHeader>
@@ -197,7 +197,7 @@ const SettingsPage = ({ embedded = false }) => {
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="admin-glass-panel">
                 <CardHeader>
                   <CardTitle className="text-base font-bold leading-6 text-slate-900">Security</CardTitle>
                 </CardHeader>

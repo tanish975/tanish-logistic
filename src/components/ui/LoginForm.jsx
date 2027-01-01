@@ -37,8 +37,8 @@ const LoginForm = ({ onLoginSuccess }) => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f3f6f8] px-4 py-8 font-sans text-slate-950 sm:px-6">
-      <div className="grid w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_60px_rgba(15,23,42,0.08)] md:grid-cols-2">
+    <div className="admin-workspace-bg flex min-h-screen items-center justify-center px-4 py-8 font-sans text-slate-950 sm:px-6">
+      <div className="admin-glass-panel grid w-full max-w-4xl overflow-hidden rounded-2xl border md:grid-cols-2">
         <div className="relative flex flex-col overflow-hidden bg-[#102536] p-7 text-white sm:p-10">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5">

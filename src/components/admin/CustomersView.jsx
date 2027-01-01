@@ -77,7 +77,7 @@ const CustomersView = () => {
           Refresh
         </button>
       </div>
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+      <div className="admin-glass-panel overflow-hidden rounded-2xl border">
         <div className="border-b border-slate-100 p-4 sm:p-5">
           <div className="relative max-w-lg">
             <Search
@@ -119,7 +119,7 @@ const CustomersView = () => {
             <button
               type="button"
               onClick={fetchCustomers}
-              className="font-semibold text-sky-700 underline underline-offset-2"
+              className="inline-flex min-h-9 items-center rounded-full px-2 font-semibold text-sky-700 underline underline-offset-2"
             >
               Try again
             </button>

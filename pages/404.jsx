@@ -18,13 +18,13 @@ const NotFound = () => (
         The route you requested doesn't exist or has moved. Let us help you get back on track.
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <Link href="/" className="inline-flex h-12 items-center justify-center rounded-md bg-sky-700 px-6 text-base font-bold text-white hover:bg-sky-800">
+        <Link href="/" className="liquid-glass-button relative isolate inline-flex h-12 items-center justify-center rounded-md bg-sky-700 px-6 text-base font-bold text-white hover:bg-sky-800">
           <Home className="mr-2 h-5 w-5" aria-hidden="true" /> Back to Home
         </Link>
-        <Link href="/book" className="inline-flex h-12 items-center justify-center rounded-md border border-slate-300 bg-white px-6 text-base font-bold text-slate-800 hover:bg-slate-100">
+        <Link href="/book" className="liquid-glass-button relative isolate inline-flex h-12 items-center justify-center rounded-md border border-slate-300 bg-white px-6 text-base font-bold text-slate-800 hover:bg-slate-100">
           <BookOpen className="mr-2 h-5 w-5" aria-hidden="true" /> Start a booking
         </Link>
-        <Link href="/contact" className="inline-flex h-12 items-center justify-center rounded-md border border-slate-300 bg-white px-6 text-base font-bold text-slate-800 hover:bg-slate-100">
+        <Link href="/contact" className="liquid-glass-button relative isolate inline-flex h-12 items-center justify-center rounded-md border border-slate-300 bg-white px-6 text-base font-bold text-slate-800 hover:bg-slate-100">
           <Contact className="mr-2 h-5 w-5" aria-hidden="true" /> Contact us
         </Link>
       </div>

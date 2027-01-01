@@ -11,7 +11,7 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Tanish Logistic on WhatsApp"
-      className="group fixed bottom-[5.5rem] right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-[#e8c877]/40 bg-slate-950/90 text-[#e8c877] shadow-2xl shadow-black/50 backdrop-blur-md transition-all duration-300 hover:scale-110 hover:border-[#e8c877]/70 hover:shadow-[0_8px_30px_rgba(232,200,119,0.25)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e8c877]/40 sm:h-14 sm:w-14"
+      className="liquid-glass-button group fixed bottom-[5.5rem] right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-[#e8c877]/40 bg-slate-950/90 text-[#e8c877] shadow-2xl shadow-black/50 backdrop-blur-md transition-all duration-300 hover:scale-110 hover:border-[#e8c877]/70 hover:shadow-[0_8px_30px_rgba(232,200,119,0.25)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#e8c877]/40 sm:h-14 sm:w-14"
     >
       {/* soft gold pulse — same motion language as the emblem */}
       <span

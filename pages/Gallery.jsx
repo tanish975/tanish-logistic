@@ -213,6 +213,7 @@ const Gallery = () => {
                   type="button"
                   onClick={() => openLightbox(image, index)}
                   aria-label={`Open image preview: ${image.title}`}
+                  data-liquid-glass="off"
                   className="relative block w-full aspect-[16/11] cursor-pointer overflow-hidden bg-slate-100 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600"
                 >
                   <Image
