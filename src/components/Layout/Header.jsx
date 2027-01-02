@@ -123,7 +123,7 @@ export const Header = () => {
 
           {/* Desktop primary nav with a shared moving active capsule. */}
           <nav
-            className="hidden shrink-0 items-center gap-1 lg:gap-1.5 xl:flex"
+            className={`hidden shrink-0 items-center gap-1 lg:gap-1.5 ${isOpen ? 'xl:hidden' : 'xl:flex'}`}
             aria-label="Primary navigation"
           >
             {mainNavLinks.map((link) => {
@@ -160,7 +160,7 @@ export const Header = () => {
           </nav>
 
           {/* Action CTAs */}
-          <div className="hidden shrink-0 items-center gap-3 xl:flex">
+          <div className={`hidden shrink-0 items-center gap-3 ${isOpen ? 'xl:hidden' : 'xl:flex'}`}>
             <Button
               asChild
               variant="outline"
@@ -195,12 +195,12 @@ export const Header = () => {
             </Button>
           </div>
 
-          {/* Compact-screen morphing menu control. */}
-          <div className="flex xl:hidden items-center gap-2">
+          {/* Morphing menu control stays available at every viewport width. */}
+          <div className="flex items-center gap-2">
             <Button
               asChild
               size="sm"
-              className={`h-11 min-w-11 rounded-full px-3.5 text-xs font-bold text-white transition-colors ${
+              className={`h-11 min-w-11 rounded-full px-3.5 text-xs font-bold text-white transition-colors xl:hidden ${
                 isBookPage
                   ? 'border border-white/40 bg-white/20 shadow-md backdrop-blur-md'
                   : 'bg-sky-600 shadow-md hover:bg-sky-500'
@@ -226,7 +226,7 @@ export const Header = () => {
               data-menu-state={isOpen ? 'open' : 'closed'}
             >
               <span className="sr-only">{isOpen ? 'Close menu' : 'Open menu'}</span>
-              <span className="hidden sm:inline">{isOpen ? 'Close' : 'Menu'}</span>
+              <span className="hidden sm:inline xl:hidden">{isOpen ? 'Close' : 'Menu'}</span>
               <span aria-hidden="true" className="relative flex h-5 w-5 items-center justify-center">
                 <motion.span
                   className="absolute h-0.5 w-5 rounded-full bg-current"
@@ -266,7 +266,7 @@ export const Header = () => {
               stiffness: shouldReduceMotion ? 1000 : 480,
               damping: shouldReduceMotion ? 1000 : 36,
             }}
-            className="pointer-events-auto mx-auto mt-2 max-w-7xl rounded-3xl border border-white/20 bg-slate-950/95 p-4 text-white shadow-2xl backdrop-blur-2xl sm:p-5 xl:hidden"
+            className="pointer-events-auto mx-auto mt-2 max-w-7xl rounded-3xl border border-white/20 bg-slate-950/95 p-4 text-white shadow-2xl backdrop-blur-2xl sm:p-5"
           >
             <div className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
               {mainNavLinks.map((link) => {

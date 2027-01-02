@@ -61,15 +61,20 @@ describe('primary navigation active capsule', () => {
     useRouter.mockReturnValue({ pathname: '/Gallery' });
     render(<Header />);
 
+    const primaryNav = screen.getByRole('navigation', { name: 'Primary navigation' });
     const openMenuButton = screen.getByRole('button', { name: 'Open navigation menu' });
+    expect(primaryNav.className).toContain('xl:flex');
+    expect(openMenuButton.parentElement.className).not.toContain('xl:hidden');
     expect(openMenuButton.textContent).toContain('Menu');
     fireEvent.click(openMenuButton);
+    expect(primaryNav.className).toContain('xl:hidden');
     const closeMenuButton = screen.getByRole('button', { name: 'Close navigation menu' });
     expect(closeMenuButton.getAttribute('data-menu-state')).toBe('open');
     expect(closeMenuButton.getAttribute('aria-expanded')).toBe('true');
     expect(closeMenuButton.querySelector('[aria-hidden="true"]').children).toHaveLength(3);
 
     const mobileMenu = document.getElementById('mobile-menu');
+    expect(mobileMenu.className).not.toContain('xl:hidden');
     const galleryLink = within(mobileMenu).getByRole('link', { name: 'Fleet & Gallery' });
     const galleryCapsule = galleryLink.querySelector('span[aria-hidden="true"]');
 
