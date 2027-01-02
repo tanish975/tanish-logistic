@@ -73,6 +73,36 @@ button:not([data-liquid-glass="off"]):disabled::before,
     opacity: 0.28;
 }
 
+/* A quiet cyan edge that brightens on hover and keyboard focus. */
+.glow-edge {
+    position: relative;
+    isolation: isolate;
+}
+
+.glow-edge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: inherit;
+    box-shadow: 0 0 0 rgba(14, 165, 233, 0);
+    opacity: 0.75;
+    pointer-events: none;
+    transition:
+        border-color 220ms ease,
+        box-shadow 220ms ease,
+        opacity 220ms ease;
+}
+
+.glow-edge:hover::after,
+.glow-edge:focus-within::after {
+    border-color: rgba(103, 232, 249, 0.88);
+    box-shadow:
+        0 0 14px rgba(14, 165, 233, 0.22),
+        inset 0 0 10px rgba(14, 165, 233, 0.035);
+    opacity: 1;
+}
+
 /* Admin workspace surfaces: restrained glass over a quiet, branded canvas. */
 .admin-workspace-bg {
     background-color: #f3f7fa;

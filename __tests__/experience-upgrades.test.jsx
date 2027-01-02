@@ -27,7 +27,18 @@ jest.mock('next/image', () => {
   };
 });
 
+// Keep this suite focused on footer interactions rather than Framer Motion's
+// browser-only IntersectionObserver scroll trigger.
+jest.mock('../src/components/magicui/blur-fade', () => {
+  const React = require('react');
+  return {
+    BlurFade: ({ children, className }) =>
+      React.createElement('div', { className }, children),
+  };
+});
+
 jest.mock('@/components/Layout/Metadata', () => ({
+
   SiteMetadata: () => null,
 }));
 

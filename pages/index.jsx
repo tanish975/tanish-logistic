@@ -22,6 +22,7 @@ import {
 import CountUp from 'react-countup';
 import { motion } from 'framer-motion';
 import { BentoGrid } from '@/components/Animations/BentoGrid';
+import { StackingPanels } from '@/components/Animations/StackingPanels';
 import { BlurFade } from '@/components/magicui/blur-fade';
 import { Marquee } from '@/components/magicui/marquee';
 import { BorderBeam } from '@/components/magicui/border-beam';
@@ -328,7 +329,7 @@ const Home = () => {
               <Button
                 asChild
                 size="lg"
-                className="group relative h-12 rounded-xl px-7 text-sm sm:text-base font-bold text-white shadow-lg shadow-sky-950/50 hover:shadow-xl hover:shadow-sky-900/60 border border-white/20 transition-all duration-200 active:scale-[0.98]"
+                className="glow-edge group relative h-12 rounded-xl px-7 text-sm sm:text-base font-bold text-white shadow-lg shadow-sky-950/50 hover:shadow-xl hover:shadow-sky-900/60 border border-white/20 transition-all duration-200 active:scale-[0.98]"
                 style={{ backgroundColor: primaryColor }}
               >
                 <Link href="/contact" className="inline-flex items-center justify-center gap-2 whitespace-nowrap">
@@ -431,43 +432,29 @@ const Home = () => {
                 </p>
               </BlurFade>
 
-              <div className="mt-8 space-y-4">
-                <BlurFade inView delay={0.1} className="flex items-start gap-3.5">
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-100 text-sky-700 font-bold text-xs mt-0.5">
-                    01
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-slate-900">Right Vehicle Matching</h3>
-                    <p className="mt-1 text-sm text-slate-600 leading-relaxed">
-                      We match your exact cargo weight, dimensions, and fragility to the proper chassis and axle rating — eliminating over-capacity risks or under-utilized space.
-                    </p>
-                  </div>
-                </BlurFade>
-
-                <BlurFade inView delay={0.18} className="flex items-start gap-3.5">
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-100 text-sky-700 font-bold text-xs mt-0.5">
-                    02
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-slate-900">Verified Driver & Fleet Integrity</h3>
-                    <p className="mt-1 text-sm text-slate-600 leading-relaxed">
-                      Every commercial driver is verified with background credentials, commercial driving permits, and adherence to safe highway transit hours.
-                    </p>
-                  </div>
-                </BlurFade>
-
-                <BlurFade inView delay={0.26} className="flex items-start gap-3.5">
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-100 text-sky-700 font-bold text-xs mt-0.5">
-                    03
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-slate-900">Single Point of Dispatch Coordination</h3>
-                    <p className="mt-1 text-sm text-slate-600 leading-relaxed">
-                      No chasing multiple brokers. A dedicated operations manager coordinates pickup, toll corridors, highway status, and delivery confirmation.
-                    </p>
-                  </div>
-                </BlurFade>
-              </div>
+              <StackingPanels
+                className="mt-8"
+                items={[
+                  {
+                    id: 'vehicle-matching',
+                    title: 'Right Vehicle Matching',
+                    description: 'We match your exact cargo weight, dimensions, and fragility to the proper chassis and axle rating — eliminating over-capacity risks or under-utilized space.',
+                    icon: Truck,
+                  },
+                  {
+                    id: 'driver-integrity',
+                    title: 'Verified Driver & Fleet Integrity',
+                    description: 'Every commercial driver is verified with background credentials, commercial driving permits, and adherence to safe highway transit hours.',
+                    icon: ShieldCheck,
+                  },
+                  {
+                    id: 'dispatch-coordination',
+                    title: 'Single Point of Dispatch Coordination',
+                    description: 'No chasing multiple brokers. A dedicated operations manager coordinates pickup, toll corridors, highway status, and delivery confirmation.',
+                    icon: Route,
+                  },
+                ]}
+              />
 
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <Button asChild className="h-11 rounded-xl px-6 text-sm font-bold text-white shadow-sm transition-all duration-200 active:scale-[0.98]" style={{ backgroundColor: primaryColor }}>
@@ -532,13 +519,17 @@ const Home = () => {
           </BlurFade>
 
           <BentoGrid
+            className="mt-10"
             items={serviceHighlights.map((service, index) => ({
               id: service.title,
               icon: service.icon,
               title: service.title,
               description: service.description,
               features: service.features,
-              colSpan: index % 3 === 0 ? 2 : 1,
+              badge: service.badge,
+              href: service.href,
+              linkLabel: 'Explore capability',
+              colSpan: index === 0 || index === serviceHighlights.length - 1 ? 2 : 1,
             }))}
           />
         </div>
