@@ -22,6 +22,7 @@ import {
 import CountUp from 'react-countup';
 import { motion } from 'framer-motion';
 import { BentoGrid } from '@/components/Animations/BentoGrid';
+import { CapabilityFilterTabs } from '@/components/Animations/CapabilityFilterTabs';
 import { StackingPanels } from '@/components/Animations/StackingPanels';
 import { BlurFade } from '@/components/magicui/blur-fade';
 import { Marquee } from '@/components/magicui/marquee';
@@ -65,6 +66,7 @@ const serviceHighlights = [
   {
     title: 'Full Truck Load (FTL)',
     description: 'Dedicated commercial vehicles for bulk manufacturing, distribution, and heavy industrial shipments.',
+    category: 'ftl',
     icon: Truck,
     badge: 'Dedicated Fleet',
     features: ['Single-point loading & unloading', 'Vehicle sizing for exact load', 'Direct non-stop highway transit'],
@@ -73,6 +75,7 @@ const serviceHighlights = [
   {
     title: 'B2B Industrial Cargo',
     description: 'Scheduled freight coordination for factories, raw material suppliers, packaging, and commercial goods.',
+    category: 'industrial',
     icon: Warehouse,
     badge: 'Industrial Movement',
     features: ['Tarpaulin & closed container security', 'Material safety handling protocols', 'Commercial documentation ready'],
@@ -81,6 +84,7 @@ const serviceHighlights = [
   {
     title: 'Interstate Highway Freight',
     description: 'Connecting western manufacturing corridors (Gujarat, Maharashtra) to northern consumer markets (NCR, Punjab).',
+    category: 'network',
     icon: Route,
     badge: 'Major Corridors',
     features: ['Daily scheduled departures', 'Toll & route optimization', 'Dedicated corridor tracking'],
@@ -89,11 +93,19 @@ const serviceHighlights = [
   {
     title: 'Contract Logistics Partnerships',
     description: 'Long-term corporate transport agreements with committed vehicle availability and predictable lane pricing.',
+    category: 'network',
     icon: ShieldCheck,
     badge: 'Enterprise SLA',
     features: ['Dedicated account manager', 'Guaranteed monthly vehicle quota', 'Consolidated monthly billing'],
     href: '/services',
   },
+];
+
+const capabilityFilters = [
+  { value: 'all', label: 'All capabilities' },
+  { value: 'ftl', label: 'FTL' },
+  { value: 'industrial', label: 'Industrial' },
+  { value: 'network', label: 'Corridors & contracts' },
 ];
 
 const servedCities = [
@@ -205,6 +217,10 @@ const Home = () => {
   const primaryColor = settings.primaryColor || '#0369A1';
   const [currentHeroIndex, setCurrentHeroIndex] = React.useState(0);
   const [hasInitialHeroFrame, setHasInitialHeroFrame] = React.useState(false);
+  const [activeCapabilityFilter, setActiveCapabilityFilter] = React.useState('all');
+  const visibleServiceHighlights = activeCapabilityFilter === 'all'
+    ? serviceHighlights
+    : serviceHighlights.filter((service) => service.category === activeCapabilityFilter);
 
   React.useEffect(() => {
     const interval = setInterval(() => {
@@ -504,7 +520,7 @@ const Home = () => {
       </section>
 
       {/* Core Logistics Capabilities Bento Grid */}
-      <section className="py-20 sm:py-28 bg-white border-b border-slate-200/80">
+      <section className="border-b border-slate-200/80 bg-slate-50 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <BlurFade inView className="max-w-3xl">
             <span className="text-xs font-bold uppercase tracking-widest text-sky-700">
@@ -518,19 +534,50 @@ const Home = () => {
             </p>
           </BlurFade>
 
+          <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white/90 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
+            <div>
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-500">
+                Filter services
+              </p>
+              <p className="mt-1 text-xs text-slate-500">
+                Choose a lane to focus the grid.
+              </p>
+            </div>
+            <CapabilityFilterTabs
+              tabs={capabilityFilters}
+              value={activeCapabilityFilter}
+              onChange={setActiveCapabilityFilter}
+              layoutId="home-capability-filter-pill"
+            />
+          </div>
+
           <BentoGrid
-            className="mt-10"
-            items={serviceHighlights.map((service, index) => ({
-              id: service.title,
-              icon: service.icon,
-              title: service.title,
-              description: service.description,
-              features: service.features,
-              badge: service.badge,
-              href: service.href,
-              linkLabel: 'Explore capability',
-              colSpan: index === 0 || index === serviceHighlights.length - 1 ? 2 : 1,
-            }))}
+            className="mt-6"
+            aria-live="polite"
+            items={visibleServiceHighlights.map((service) => {
+              const originalIndex = serviceHighlights.indexOf(service);
+              const showFullBento = activeCapabilityFilter === 'all';
+              const isFeatured = showFullBento && originalIndex === 0;
+
+              return {
+                id: service.title,
+                icon: service.icon,
+                title: service.title,
+                description: service.description,
+                features: service.features,
+                badge: service.badge,
+                href: service.href,
+                linkLabel: 'Explore capability',
+                featured: isFeatured,
+                featuredLabel: isFeatured ? 'Long-haul • Full Truck Load' : undefined,
+                colSpan: showFullBento && originalIndex === 0
+                  ? 2
+                  : showFullBento && originalIndex === serviceHighlights.length - 1
+                    ? 3
+                    : 1,
+                rowSpan: isFeatured ? 2 : 1,
+              };
+            })}
           />
         </div>
       </section>

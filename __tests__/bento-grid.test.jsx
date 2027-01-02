@@ -25,7 +25,10 @@ describe('minimal capability bento grid', () => {
             description: 'Dedicated freight for large shipments.',
             badge: 'Dedicated Fleet',
             href: '/services',
+            featured: true,
+            featuredLabel: 'Featured linehaul',
             colSpan: 2,
+            rowSpan: 2,
             icon: PackageIcon,
             features: ['Direct transit'],
           },
@@ -43,6 +46,8 @@ describe('minimal capability bento grid', () => {
     expect(fullTruckLoad.getAttribute('href')).toBe('/services');
     expect(fullTruckLoad.className).toContain('glow-edge');
     expect(fullTruckLoad.parentElement.className).toContain('lg:col-span-2');
+    expect(fullTruckLoad.parentElement.className).toContain('lg:row-span-2');
+    expect(screen.getByText('Featured linehaul')).toBeTruthy();
     expect(screen.getByText('Dedicated Fleet')).toBeTruthy();
     expect(screen.getByRole('link', { name: /Industrial Cargo/ }).parentElement.className).not.toContain('lg:col-span-2');
   });
