@@ -21,7 +21,7 @@ export function StackingPanels({ items, className = '', ...props }) {
             transition={{ duration: shouldReduceMotion ? 0 : 0.4, delay: shouldReduceMotion ? 0 : index * 0.08, ease: 'easeOut' }}
             data-stack-step={stepNumber}
             className="glow-edge group relative isolate rounded-2xl border border-slate-200 bg-white/95 shadow-[0_14px_36px_rgba(15,23,42,0.08)] lg:sticky lg:top-[var(--stack-top)]"
-            style={{ '--stack-top': `${6.75 + index * 2.25}rem`, zIndex: index + 1 }}
+            style={{ '--stack-top': `${6.75 + index * 7.5}rem`, zIndex: index + 1 }}
           >
             <span
               aria-hidden="true"

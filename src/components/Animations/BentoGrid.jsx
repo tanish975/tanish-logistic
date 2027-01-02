@@ -112,7 +112,7 @@ export function BentoGrid({ items, className = '', cols = 3, ...props }) {
             animate={{ opacity: 1, y: 0 }}
             whileHover={shouldReduceMotion ? undefined : { y: -3 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.42, delay: shouldReduceMotion ? 0 : index * 0.06, ease: 'easeOut' }}
-            className={`h-full ${spanClass} ${rowSpanClass}`}
+            className={`h-full ${cols === 1 ? 'mx-auto w-full max-w-4xl' : ''} ${spanClass} ${rowSpanClass}`}
           >
             {item.href ? (
               <Link href={item.href} className={cardClassName}>

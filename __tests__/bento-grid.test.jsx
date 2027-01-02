@@ -51,4 +51,24 @@ describe('minimal capability bento grid', () => {
     expect(screen.getByText('Dedicated Fleet')).toBeTruthy();
     expect(screen.getByRole('link', { name: /Industrial Cargo/ }).parentElement.className).not.toContain('lg:col-span-2');
   });
+
+  it('centers a single filtered service card in a narrower responsive column', () => {
+    render(
+      <BentoGrid
+        cols={1}
+        items={[
+          {
+            id: 'ftl',
+            title: 'Full Truck Load',
+            description: 'Dedicated freight for large shipments.',
+            href: '/services',
+          },
+        ]}
+      />
+    );
+
+    const fullTruckLoad = screen.getByRole('link', { name: /Full Truck Load/ });
+    expect(fullTruckLoad.parentElement.className).toContain('mx-auto');
+    expect(fullTruckLoad.parentElement.className).toContain('max-w-4xl');
+  });
 });

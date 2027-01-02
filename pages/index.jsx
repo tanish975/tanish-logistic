@@ -552,6 +552,7 @@ const Home = () => {
           </div>
 
           <BentoGrid
+            cols={activeCapabilityFilter === 'all' ? 3 : activeCapabilityFilter === 'network' ? 2 : 1}
             className="mt-6"
             aria-live="polite"
             items={visibleServiceHighlights.map((service) => {

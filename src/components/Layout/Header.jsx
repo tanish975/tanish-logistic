@@ -121,9 +121,9 @@ export const Header = () => {
             </div>
           </Link>
 
-          {/* Wide-screen nav; the same morphing menu remains available at every width. */}
+          {/* Desktop primary nav with a shared moving active capsule. */}
           <nav
-            className={`items-center gap-1 lg:gap-1.5 ${isOpen ? 'hidden' : 'hidden 2xl:flex'}`}
+            className="hidden shrink-0 items-center gap-1 lg:gap-1.5 xl:flex"
             aria-label="Primary navigation"
           >
             {mainNavLinks.map((link) => {
@@ -133,7 +133,7 @@ export const Header = () => {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative isolate inline-flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] ${
+                  className={`relative isolate inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] ${
                     isActive
                       ? 'text-white font-bold'
                       : 'text-slate-100 hover:text-white hover:bg-white/10'
@@ -160,7 +160,7 @@ export const Header = () => {
           </nav>
 
           {/* Action CTAs */}
-          <div className={`items-center gap-3 ${isOpen ? 'hidden' : 'hidden 2xl:flex'}`}>
+          <div className="hidden shrink-0 items-center gap-3 xl:flex">
             <Button
               asChild
               variant="outline"
@@ -195,12 +195,12 @@ export const Header = () => {
             </Button>
           </div>
 
-          {/* Morphing menu control is available on mobile and wide screens. */}
-          <div className="flex items-center gap-2">
+          {/* Compact-screen morphing menu control. */}
+          <div className="flex xl:hidden items-center gap-2">
             <Button
               asChild
               size="sm"
-              className={`h-11 min-w-11 rounded-full px-3.5 text-xs font-bold text-white transition-colors 2xl:hidden ${
+              className={`h-11 min-w-11 rounded-full px-3.5 text-xs font-bold text-white transition-colors ${
                 isBookPage
                   ? 'border border-white/40 bg-white/20 shadow-md backdrop-blur-md'
                   : 'bg-sky-600 shadow-md hover:bg-sky-500'
@@ -266,7 +266,7 @@ export const Header = () => {
               stiffness: shouldReduceMotion ? 1000 : 480,
               damping: shouldReduceMotion ? 1000 : 36,
             }}
-            className="pointer-events-auto mx-auto mt-2 max-w-7xl rounded-3xl border border-white/20 bg-slate-950/95 p-4 text-white shadow-2xl backdrop-blur-2xl sm:p-5"
+            className="pointer-events-auto mx-auto mt-2 max-w-7xl rounded-3xl border border-white/20 bg-slate-950/95 p-4 text-white shadow-2xl backdrop-blur-2xl sm:p-5 xl:hidden"
           >
             <div className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
               {mainNavLinks.map((link) => {
