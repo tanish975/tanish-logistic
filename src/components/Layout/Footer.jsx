@@ -5,6 +5,7 @@ import { Building2, Eye, EyeOff, Mail, MapPin, Phone, ArrowRight } from 'lucide-
 import { useSettings } from '../../lib/SettingsContext';
 import { serviceCapabilities } from '../../lib/serviceCapabilities';
 import BrandLogo from './BrandLogo';
+import { BlurFade } from '../magicui/blur-fade';
 
 const navigationLinks = [
   { href: '/', label: 'Home' },
@@ -120,10 +121,14 @@ export const Footer = () => {
   const copyright = settings.copyright || `© ${new Date().getFullYear()} ${siteName}. All rights reserved.`;
 
   return (
-    <footer className="bg-slate-950 text-white border-t border-slate-800">
+    <footer className="relative isolate border-t border-slate-800 bg-slate-950 text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_at_top,rgba(14,165,233,0.12),transparent_70%)]"
+      />
       {/* Main Footer Links & Hubs */}
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1.4fr]">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <BlurFade inView offset={18} duration={0.55} className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1.4fr]">
           {/* Brand Column */}
           <div className="relative isolate">
             <BrandLogo
@@ -259,10 +264,16 @@ export const Footer = () => {
               </div>
             </div>
           </div>
-        </div>
+        </BlurFade>
 
         {/* Bottom Strip */}
-        <div className="mt-14 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <BlurFade
+          inView
+          delay={0.08}
+          offset={12}
+          duration={0.45}
+          className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-8 text-xs text-slate-400 sm:flex-row"
+        >
           <p>{copyright}</p>
           <nav aria-label="Footer utility navigation" className="flex min-w-0 flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:justify-end sm:gap-x-6">
             <Link href="/about" className="inline-flex min-h-11 items-center rounded-sm px-1 transition hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">About Us</Link>
@@ -271,7 +282,7 @@ export const Footer = () => {
             <Link href="/privacy" className="inline-flex min-h-11 items-center rounded-sm px-1 transition hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">Privacy Policy</Link>
             <Link href="/book" className="inline-flex min-h-11 items-center rounded-sm px-1 font-semibold text-sky-400 transition hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">Book Shipment</Link>
           </nav>
-        </div>
+        </BlurFade>
       </div>
     </footer>
   );

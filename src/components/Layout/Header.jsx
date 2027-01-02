@@ -2,12 +2,12 @@
 import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useSettings } from '../../lib/SettingsContext';
 import { useMotionPreference } from '../../lib/MotionPreferenceContext';
 import BrandLogo from './BrandLogo';
 import { Button } from '../ui/button';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const mainNavLinks = [
   { href: '/', label: 'Home' },
@@ -207,29 +207,63 @@ export const Header = () => {
                 Book
               </Link>
             </Button>
-            <button
+            <motion.button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              whileTap={{ scale: 0.92 }}
+              animate={{
+                backgroundColor: isOpen ? 'rgba(14, 165, 233, 0.22)' : 'rgba(255, 255, 255, 0.1)',
+                borderColor: isOpen ? 'rgba(125, 211, 252, 0.65)' : 'rgba(255, 255, 255, 0.25)',
+              }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isOpen}
+              aria-controls={isOpen ? 'mobile-menu' : undefined}
+              data-menu-state={isOpen ? 'open' : 'closed'}
             >
-              {isOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
+              <span className="sr-only">{isOpen ? 'Close menu' : 'Open menu'}</span>
+              <span aria-hidden="true" className="relative flex h-5 w-5 items-center justify-center">
+                <motion.span
+                  className="absolute h-0.5 w-5 rounded-full bg-current"
+                  initial={false}
+                  animate={{ y: isOpen ? 0 : -5, rotate: isOpen ? 45 : 0 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: 'easeInOut' }}
+                />
+                <motion.span
+                  className="absolute h-0.5 w-5 rounded-full bg-current"
+                  initial={false}
+                  animate={{ opacity: isOpen ? 0 : 1, scaleX: isOpen ? 0.45 : 1 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: 'easeInOut' }}
+                />
+                <motion.span
+                  className="absolute h-0.5 w-5 rounded-full bg-current"
+                  initial={false}
+                  animate={{ y: isOpen ? 0 : 5, rotate: isOpen ? -45 : 0 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: 'easeInOut' }}
+                />
+              </span>
+            </motion.button>
           </div>
         </div>
       </div>
 
       {/* Mobile Drawer (Floating directly below the capsule) */}
-      {isOpen && (
-        <motion.div
-          id="mobile-menu"
-          initial={{ opacity: 0, y: -8, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -8, scale: 0.98 }}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-          className="pointer-events-auto mx-auto mt-2 max-w-7xl rounded-3xl border border-white/20 bg-slate-950/95 backdrop-blur-2xl shadow-2xl p-4 sm:p-5 text-white md:hidden"
-        >
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            id="mobile-menu"
+            key="mobile-navigation-drawer"
+            initial={{ opacity: 0, y: -10, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{
+              type: 'spring',
+              stiffness: shouldReduceMotion ? 1000 : 480,
+              damping: shouldReduceMotion ? 1000 : 36,
+            }}
+            className="pointer-events-auto mx-auto mt-2 max-w-7xl rounded-3xl border border-white/20 bg-slate-950/95 backdrop-blur-2xl shadow-2xl p-4 sm:p-5 text-white md:hidden"
+          >
           <div className="space-y-1">
             {mainNavLinks.map((link) => {
               const isActive = isCurrentRoute(router.pathname, link.href);
@@ -277,8 +311,9 @@ export const Header = () => {
               </Button>
             </div>
           </div>
-        </motion.div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

@@ -62,6 +62,11 @@ describe('primary navigation active capsule', () => {
     render(<Header />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
+    const closeMenuButton = screen.getByRole('button', { name: 'Close navigation menu' });
+    expect(closeMenuButton.getAttribute('data-menu-state')).toBe('open');
+    expect(closeMenuButton.getAttribute('aria-expanded')).toBe('true');
+    expect(closeMenuButton.querySelector('[aria-hidden="true"]').children).toHaveLength(3);
+
     const mobileMenu = document.getElementById('mobile-menu');
     const galleryLink = within(mobileMenu).getByRole('link', { name: 'Fleet & Gallery' });
     const galleryCapsule = galleryLink.querySelector('span[aria-hidden="true"]');
