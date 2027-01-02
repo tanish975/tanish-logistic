@@ -37,6 +37,9 @@ describe('Home page smoke test (SSR render)', () => {
     // Mid-page sections
     expect(html).toContain('Operational Discipline');
     expect(html).toContain('Service Capabilities');
+    expect(html).toContain('Filter services');
+    expect(html).toContain('All capabilities');
+    expect(html).toContain('Long-haul');
     expect(html).toContain('High-frequency freight routes');
     expect(html).toContain('The Tanish Difference');
     expect(html).toContain('Frequently Asked Questions');

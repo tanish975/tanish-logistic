@@ -121,8 +121,11 @@ export const Header = () => {
             </div>
           </Link>
 
-          {/* Desktop Nav Items */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-1.5" aria-label="Primary navigation">
+          {/* Desktop primary nav with a shared moving active capsule. */}
+          <nav
+            className="hidden shrink-0 items-center gap-1 lg:gap-1.5 xl:flex"
+            aria-label="Primary navigation"
+          >
             {mainNavLinks.map((link) => {
               const isActive = isCurrentRoute(router.pathname, link.href);
               return (
@@ -130,7 +133,7 @@ export const Header = () => {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative isolate inline-flex min-h-11 items-center justify-center rounded-full px-4 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] ${
+                  className={`relative isolate inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] ${
                     isActive
                       ? 'text-white font-bold'
                       : 'text-slate-100 hover:text-white hover:bg-white/10'
@@ -157,7 +160,7 @@ export const Header = () => {
           </nav>
 
           {/* Action CTAs */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden shrink-0 items-center gap-3 xl:flex">
             <Button
               asChild
               variant="outline"
@@ -192,12 +195,12 @@ export const Header = () => {
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center gap-2">
+          {/* Compact-screen morphing menu control. */}
+          <div className="flex xl:hidden items-center gap-2">
             <Button
               asChild
               size="sm"
-              className={`h-11 min-w-11 px-3.5 rounded-full text-xs font-bold text-white transition-colors ${
+              className={`h-11 min-w-11 rounded-full px-3.5 text-xs font-bold text-white transition-colors ${
                 isBookPage
                   ? 'border border-white/40 bg-white/20 shadow-md backdrop-blur-md'
                   : 'bg-sky-600 shadow-md hover:bg-sky-500'
@@ -216,13 +219,14 @@ export const Header = () => {
                 borderColor: isOpen ? 'rgba(125, 211, 252, 0.65)' : 'rgba(255, 255, 255, 0.25)',
               }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-3 text-xs font-bold uppercase tracking-widest text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isOpen}
               aria-controls={isOpen ? 'mobile-menu' : undefined}
               data-menu-state={isOpen ? 'open' : 'closed'}
             >
               <span className="sr-only">{isOpen ? 'Close menu' : 'Open menu'}</span>
+              <span className="hidden sm:inline">{isOpen ? 'Close' : 'Menu'}</span>
               <span aria-hidden="true" className="relative flex h-5 w-5 items-center justify-center">
                 <motion.span
                   className="absolute h-0.5 w-5 rounded-full bg-current"
@@ -248,7 +252,7 @@ export const Header = () => {
         </div>
       </div>
 
-      {/* Mobile Drawer (Floating directly below the capsule) */}
+      {/* Expandable navigation panel (morphing menu) */}
       <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
@@ -262,55 +266,55 @@ export const Header = () => {
               stiffness: shouldReduceMotion ? 1000 : 480,
               damping: shouldReduceMotion ? 1000 : 36,
             }}
-            className="pointer-events-auto mx-auto mt-2 max-w-7xl rounded-3xl border border-white/20 bg-slate-950/95 backdrop-blur-2xl shadow-2xl p-4 sm:p-5 text-white md:hidden"
+            className="pointer-events-auto mx-auto mt-2 max-w-7xl rounded-3xl border border-white/20 bg-slate-950/95 p-4 text-white shadow-2xl backdrop-blur-2xl sm:p-5 xl:hidden"
           >
-          <div className="space-y-1">
-            {mainNavLinks.map((link) => {
-              const isActive = isCurrentRoute(router.pathname, link.href);
-              return (
+            <div className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
+              {mainNavLinks.map((link) => {
+                const isActive = isCurrentRoute(router.pathname, link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`relative isolate flex min-h-11 items-center justify-between rounded-full px-4 py-2.5 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                      isActive ? 'text-white font-bold' : 'text-slate-200 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    {isActive && (
+                      <ActiveFrostedCapsule
+                        layoutId="mobile-primary-nav-active"
+                        shouldReduceMotion={shouldReduceMotion}
+                      />
+                    )}
+                    <span className="relative z-10">{link.label}</span>
+                    <ArrowRight className="relative z-10 h-4 w-4 text-slate-400" aria-hidden="true" />
+                  </Link>
+                );
+              })}
+              {isAdmin && (
                 <Link
-                  key={link.href}
-                  href={link.href}
+                  href="/admin"
                   onClick={() => setIsOpen(false)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`relative isolate flex min-h-11 items-center justify-between rounded-full px-4 py-2.5 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                    isActive ? 'text-white font-bold' : 'text-slate-200 hover:bg-white/10 hover:text-white'
-                  }`}
+                  className="flex items-center justify-between rounded-full px-4 py-2.5 text-base font-semibold text-amber-300 hover:bg-amber-500/20"
                 >
-                  {isActive && (
-                    <ActiveFrostedCapsule
-                      layoutId="mobile-primary-nav-active"
-                      shouldReduceMotion={shouldReduceMotion}
-                    />
-                  )}
-                  <span className="relative z-10">{link.label}</span>
-                  <ArrowRight className="relative z-10 h-4 w-4 text-slate-400" aria-hidden="true" />
+                  <span>Admin Dashboard</span>
+                  <ArrowRight className="h-4 w-4 text-amber-400" />
                 </Link>
-              );
-            })}
-            {isAdmin && (
-              <Link
-                href="/admin"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between rounded-full px-4 py-2.5 text-base font-semibold text-amber-300 hover:bg-amber-500/20"
-              >
-                <span>Admin Dashboard</span>
-                <ArrowRight className="h-4 w-4 text-amber-400" />
-              </Link>
-            )}
-            <div className="pt-3 mt-2 border-t border-white/10 flex flex-col gap-2">
-              <Button asChild className="h-11 w-full rounded-full text-white font-bold bg-sky-600 hover:bg-sky-500 shadow-lg">
-                <Link href="/contact" onClick={() => setIsOpen(false)}>
-                  Get a Free Freight Quote
-                </Link>
-              </Button>
-              <Button asChild variant="outline" className="h-11 w-full rounded-full border-white/20 bg-white/10 text-white font-semibold hover:bg-white/20">
-                <Link href="/book" onClick={() => setIsOpen(false)}>
-                  Book Transport Online
-                </Link>
-              </Button>
+              )}
+              <div className="mt-2 flex flex-col gap-2 border-t border-white/10 pt-3 sm:col-span-2 sm:flex-row lg:col-span-3">
+                <Button asChild className="h-11 w-full rounded-full bg-sky-600 font-bold text-white shadow-lg hover:bg-sky-500 sm:w-auto sm:flex-1">
+                  <Link href="/contact" onClick={() => setIsOpen(false)}>
+                    Get a Free Freight Quote
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="h-11 w-full rounded-full border-white/20 bg-white/10 font-semibold text-white hover:bg-white/20 sm:w-auto sm:flex-1">
+                  <Link href="/book" onClick={() => setIsOpen(false)}>
+                    Book Transport Online
+                  </Link>
+                </Button>
+              </div>
             </div>
-          </div>
           </motion.div>
         )}
       </AnimatePresence>

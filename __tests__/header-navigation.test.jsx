@@ -61,7 +61,9 @@ describe('primary navigation active capsule', () => {
     useRouter.mockReturnValue({ pathname: '/Gallery' });
     render(<Header />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
+    const openMenuButton = screen.getByRole('button', { name: 'Open navigation menu' });
+    expect(openMenuButton.textContent).toContain('Menu');
+    fireEvent.click(openMenuButton);
     const closeMenuButton = screen.getByRole('button', { name: 'Close navigation menu' });
     expect(closeMenuButton.getAttribute('data-menu-state')).toBe('open');
     expect(closeMenuButton.getAttribute('aria-expanded')).toBe('true');

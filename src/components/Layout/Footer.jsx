@@ -124,11 +124,15 @@ export const Footer = () => {
     <footer className="relative isolate border-t border-slate-800 bg-slate-950 text-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_at_top,rgba(14,165,233,0.12),transparent_70%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_at_top,rgba(14,165,233,0.2),transparent_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-300 to-transparent"
       />
       {/* Main Footer Links & Hubs */}
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <BlurFade inView offset={18} duration={0.55} className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1.4fr]">
+        <BlurFade inView offset={48} duration={0.82} blur="10px" className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1.4fr]">
           {/* Brand Column */}
           <div className="relative isolate">
             <BrandLogo
@@ -269,9 +273,10 @@ export const Footer = () => {
         {/* Bottom Strip */}
         <BlurFade
           inView
-          delay={0.08}
-          offset={12}
-          duration={0.45}
+          delay={0.16}
+          offset={32}
+          duration={0.68}
+          blur="8px"
           className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-8 text-xs text-slate-400 sm:flex-row"
         >
           <p>{copyright}</p>
